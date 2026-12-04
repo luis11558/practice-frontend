@@ -2,4 +2,5 @@
 export const queryKeys = {
   me: ['me'] as const,
   instruments: ['instruments'] as const,
+  dashboard: ['dashboard'] as const,
 }
