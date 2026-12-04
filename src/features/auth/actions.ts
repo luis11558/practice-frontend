@@ -93,9 +93,10 @@ export async function requestPasswordReset(_prev: AuthFormState, form: FormData)
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       ...(origin ? { redirectTo: `${origin}/auth/callback?next=%2Freset-password` } : {}),
     })
-    // Unknown addresses succeed silently; only throttling and transport errors are surfaced.
-    if (error && (error.status === 429 || mapAuthError(error) === 'network' || mapAuthError(error) === 'rateLimit')) {
-      return { status: 'error', error: mapAuthError(error), values: { email } }
+    // Unknown addresses succeed silently, and GoTrue only throttles real users: surfacing the rate limit would
+    // reveal which emails are registered, so it is reported as `sent` too. Only transport errors are surfaced.
+    if (error && mapAuthError(error) === 'network') {
+      return { status: 'error', error: 'network', values: { email } }
     }
   } catch (error) {
     return { status: 'error', error: mapAuthError(error), values: { email } }
