@@ -4,39 +4,9 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { COUNTRIES } from '@/lib/onboarding/countries'
 import { nicknameIssue, normalizeNickname, type OnboardingData } from '@/lib/onboarding/rules'
 import { createClient } from '@/lib/supabase/client'
-
-const COUNTRIES = [
-  'AR',
-  'BO',
-  'BR',
-  'CA',
-  'CL',
-  'CO',
-  'CR',
-  'CU',
-  'DE',
-  'DO',
-  'EC',
-  'ES',
-  'FR',
-  'GB',
-  'GT',
-  'HN',
-  'IT',
-  'MX',
-  'NI',
-  'PA',
-  'PE',
-  'PR',
-  'PT',
-  'PY',
-  'SV',
-  'US',
-  'UY',
-  'VE',
-]
 
 const selectClass =
   'h-11 w-full rounded-[10px] border border-border bg-surface px-3 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 md:text-sm'

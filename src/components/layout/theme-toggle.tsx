@@ -14,7 +14,10 @@ const OPTIONS = [
 
 const subscribe = () => () => {}
 
-export function ThemeToggle() {
+type ThemeValue = (typeof OPTIONS)[number]['value']
+
+/** `onChange` runs after the theme is applied (e.g. to persist `user_settings.theme`). */
+export function ThemeToggle({ onChange }: { onChange?: (theme: ThemeValue) => void }) {
   const t = useTranslations('preferences')
   const { theme, setTheme } = useTheme()
   // next-themes only knows the stored theme on the client: avoid a hydration mismatch on aria-pressed.
@@ -33,7 +36,10 @@ export function ThemeToggle() {
             key={value}
             type="button"
             aria-pressed={selected}
-            onClick={() => setTheme(value)}
+            onClick={() => {
+              setTheme(value)
+              onChange?.(value)
+            }}
             className={cn(
               'flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-text-muted transition-colors duration-150 hover:text-foreground motion-reduce:transition-none',
               selected && 'bg-surface text-foreground shadow-card',

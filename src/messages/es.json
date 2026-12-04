@@ -36,9 +36,14 @@
     },
     "profile": {
       "title": "Perfil",
-      "description": "Aquí podrás editar tu nombre, tu nickname, tu foto, tus instrumentos y la privacidad de tu perfil.",
-      "hint": "Tu perfil estará disponible cuando termine la sección de cuenta.",
-      "preferences": "Preferencias",
+      "memberSince": "Miembro desde el {date}",
+      "viewPublic": "Ver perfil público",
+      "identity": "Tus datos",
+      "identityHint": "Esto es lo que ven las demás personas en tu perfil público.",
+      "instruments": "Instrumentos",
+      "instrumentsHint": "Elige un instrumento principal y los que también tocas. Puedes crear los tuyos si no están en el catálogo.",
+      "preferences": "Preferencias y privacidad",
+      "preferencesHint": "Los cambios se guardan al instante.",
       "account": "Cuenta",
       "accountHint": "Cierra la sesión en este dispositivo."
     },
@@ -207,7 +212,8 @@
       "noResults": "No encontramos ningún instrumento con esa búsqueda.",
       "summaryPrimary": "Principal: {name}",
       "summaryOthers": "También: {names}",
-      "missingPrimary": "Elige tu instrumento principal para continuar."
+      "missingPrimary": "Elige tu instrumento principal para continuar.",
+      "custom": "Personalizado"
     },
     "privacy": {
       "title": "¿Quién puede ver tu actividad?",
@@ -232,6 +238,112 @@
       "validation": "Revisa los datos: alguno no es válido.",
       "unauthenticated": "Tu sesión expiró. Inicia sesión de nuevo.",
       "generic": "No pudimos guardar tus datos. Inténtalo de nuevo."
+    }
+  },
+  "profile": {
+    "avatar": {
+      "inputLabel": "Archivo de foto",
+      "choose": "Elegir foto",
+      "change": "Cambiar foto",
+      "remove": "Quitar foto",
+      "use": "Usar esta foto",
+      "cancel": "Cancelar",
+      "saving": "Subiendo…",
+      "saved": "Foto actualizada.",
+      "removed": "Foto eliminada.",
+      "currentAlt": "Tu foto de perfil",
+      "previewAlt": "Vista previa de tu nueva foto",
+      "hint": "JPG, PNG o WebP, de hasta 2 MB.",
+      "errors": {
+        "type": "Ese formato no es válido. Usa una imagen JPG, PNG o WebP.",
+        "size": "La imagen es demasiado grande o está vacía. El máximo es 2 MB.",
+        "upload": "No pudimos subir la foto. Inténtalo de nuevo."
+      }
+    },
+    "nickname": {
+      "label": "Nickname",
+      "hint": "Es tu identificador público: de 3 a 20 caracteres con letras minúsculas, números, _ y .",
+      "checking": "Comprobando disponibilidad…",
+      "available": "Este nickname está disponible.",
+      "taken": "Ese nickname ya está en uso. Prueba con otro.",
+      "errors": {
+        "required": "Escribe un nickname.",
+        "format": "Usa de 3 a 20 caracteres: letras minúsculas, números, _ y . (sin punto al inicio ni al final)."
+      }
+    },
+    "form": {
+      "displayName": "Nombre",
+      "bio": "Biografía (opcional)",
+      "bioCount": "{count} de 280 caracteres",
+      "country": "País (opcional)",
+      "countryNone": "Prefiero no indicarlo",
+      "save": "Guardar cambios",
+      "saving": "Guardando…",
+      "saved": "Cambios guardados.",
+      "errors": {
+        "displayName": {
+          "required": "Escribe tu nombre.",
+          "tooLong": "El nombre admite hasta 80 caracteres."
+        },
+        "bio": {
+          "tooLong": "La biografía admite hasta 280 caracteres."
+        }
+      }
+    },
+    "instruments": {
+      "save": "Guardar instrumentos",
+      "saving": "Guardando…",
+      "saved": "Instrumentos actualizados.",
+      "customTitle": "Crear un instrumento propio",
+      "customHint": "Solo tú lo ves en tu catálogo; después podrás elegirlo como principal o secundario.",
+      "customName": "Nombre del instrumento",
+      "customFamily": "Familia",
+      "create": "Crear instrumento",
+      "creating": "Creando…",
+      "created": "«{name}» se creó. Ya puedes elegirlo en la lista.",
+      "errors": {
+        "required": "Escribe el nombre del instrumento.",
+        "tooLong": "El nombre admite hasta 60 caracteres.",
+        "family": "Elige una familia.",
+        "duplicate": "Ya tienes un instrumento con ese nombre."
+      }
+    },
+    "preferences": {
+      "language": "Idioma",
+      "theme": "Tema",
+      "noteNaming": "Nombres de notas",
+      "naming": {
+        "english": "C D E",
+        "latin": "Do Re Mi"
+      },
+      "a4": "Nota de referencia (La4)",
+      "a4Hint": "Entre 415 y 466 Hz. El estándar es 440.",
+      "a4Invalid": "Escribe una frecuencia entre 415 y 466 Hz, con hasta 2 decimales.",
+      "profileVisibility": "Tu perfil",
+      "statsVisibility": "Tus estadísticas",
+      "searchable": "Permitir que me encuentren al buscar por nickname",
+      "privacyNote": "Tus notas nunca son públicas.",
+      "saved": "Guardado."
+    },
+    "errors": {
+      "nicknameTaken": "Ese nickname ya está en uso. Elige otro.",
+      "validation": "Revisa los datos: alguno no es válido.",
+      "unauthenticated": "Tu sesión expiró. Inicia sesión de nuevo.",
+      "forbidden": "No tienes permiso para hacer este cambio.",
+      "generic": "No pudimos guardar los cambios. Inténtalo de nuevo."
+    }
+  },
+  "publicProfile": {
+    "metaTitle": "Perfil público",
+    "avatarAlt": "Foto de perfil de {name}",
+    "memberSince": "Miembro desde el {date}",
+    "instruments": "Instrumentos",
+    "primary": "Principal",
+    "noInstruments": "Todavía no hay instrumentos indicados.",
+    "unavailable": {
+      "title": "Este perfil no está disponible",
+      "description": "No existe, es privado o no tienes permiso para verlo. Si conoces a esta persona, pídele que cambie su privacidad o que te agregue a sus amigos.",
+      "home": "Ir al inicio"
     }
   }
 }

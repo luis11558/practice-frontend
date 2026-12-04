@@ -36,9 +36,14 @@
     },
     "profile": {
       "title": "Profile",
-      "description": "This is where you'll be able to edit your name, nickname, photo, instruments and profile privacy.",
-      "hint": "Your profile will be available once the account section is done.",
-      "preferences": "Preferences",
+      "memberSince": "Member since {date}",
+      "viewPublic": "View public profile",
+      "identity": "Your details",
+      "identityHint": "This is what other people see on your public profile.",
+      "instruments": "Instruments",
+      "instrumentsHint": "Pick a primary instrument and the ones you also play. You can create your own if it is not in the catalog.",
+      "preferences": "Preferences and privacy",
+      "preferencesHint": "Changes are saved instantly.",
       "account": "Account",
       "accountHint": "Sign out on this device."
     },
@@ -207,7 +212,8 @@
       "noResults": "No instruments match that search.",
       "summaryPrimary": "Main: {name}",
       "summaryOthers": "Also: {names}",
-      "missingPrimary": "Choose your main instrument to continue."
+      "missingPrimary": "Choose your main instrument to continue.",
+      "custom": "Custom"
     },
     "privacy": {
       "title": "Who can see your activity?",
@@ -232,6 +238,112 @@
       "validation": "Check your details: one of them is not valid.",
       "unauthenticated": "Your session expired. Sign in again.",
       "generic": "We couldn't save your details. Please try again."
+    }
+  },
+  "profile": {
+    "avatar": {
+      "inputLabel": "Photo file",
+      "choose": "Choose photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "use": "Use this photo",
+      "cancel": "Cancel",
+      "saving": "Uploading…",
+      "saved": "Photo updated.",
+      "removed": "Photo removed.",
+      "currentAlt": "Your profile photo",
+      "previewAlt": "Preview of your new photo",
+      "hint": "JPG, PNG or WebP, up to 2 MB.",
+      "errors": {
+        "type": "That format is not supported. Use a JPG, PNG or WebP image.",
+        "size": "The image is too large or empty. The maximum is 2 MB.",
+        "upload": "We could not upload the photo. Try again."
+      }
+    },
+    "nickname": {
+      "label": "Nickname",
+      "hint": "It is your public identifier: 3 to 20 characters with lowercase letters, numbers, _ and .",
+      "checking": "Checking availability…",
+      "available": "This nickname is available.",
+      "taken": "That nickname is already taken. Try another one.",
+      "errors": {
+        "required": "Enter a nickname.",
+        "format": "Use 3 to 20 characters: lowercase letters, numbers, _ and . (no leading or trailing dot)."
+      }
+    },
+    "form": {
+      "displayName": "Name",
+      "bio": "Bio (optional)",
+      "bioCount": "{count} of 280 characters",
+      "country": "Country (optional)",
+      "countryNone": "I prefer not to say",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Changes saved.",
+      "errors": {
+        "displayName": {
+          "required": "Enter your name.",
+          "tooLong": "The name can have up to 80 characters."
+        },
+        "bio": {
+          "tooLong": "The bio can have up to 280 characters."
+        }
+      }
+    },
+    "instruments": {
+      "save": "Save instruments",
+      "saving": "Saving…",
+      "saved": "Instruments updated.",
+      "customTitle": "Create your own instrument",
+      "customHint": "Only you see it in your catalog; afterwards you can pick it as primary or secondary.",
+      "customName": "Instrument name",
+      "customFamily": "Family",
+      "create": "Create instrument",
+      "creating": "Creating…",
+      "created": "“{name}” was created. You can now pick it from the list.",
+      "errors": {
+        "required": "Enter the instrument name.",
+        "tooLong": "The name can have up to 60 characters.",
+        "family": "Choose a family.",
+        "duplicate": "You already have an instrument with that name."
+      }
+    },
+    "preferences": {
+      "language": "Language",
+      "theme": "Theme",
+      "noteNaming": "Note names",
+      "naming": {
+        "english": "C D E",
+        "latin": "Do Re Mi"
+      },
+      "a4": "Reference pitch (A4)",
+      "a4Hint": "Between 415 and 466 Hz. The standard is 440.",
+      "a4Invalid": "Enter a frequency between 415 and 466 Hz, with up to 2 decimals.",
+      "profileVisibility": "Your profile",
+      "statsVisibility": "Your stats",
+      "searchable": "Let people find me by searching for my nickname",
+      "privacyNote": "Your notes are never public.",
+      "saved": "Saved."
+    },
+    "errors": {
+      "nicknameTaken": "That nickname is already taken. Choose another one.",
+      "validation": "Check the data: something is not valid.",
+      "unauthenticated": "Your session expired. Sign in again.",
+      "forbidden": "You are not allowed to make this change.",
+      "generic": "We could not save your changes. Try again."
+    }
+  },
+  "publicProfile": {
+    "metaTitle": "Public profile",
+    "avatarAlt": "{name}'s profile photo",
+    "memberSince": "Member since {date}",
+    "instruments": "Instruments",
+    "primary": "Primary",
+    "noInstruments": "No instruments listed yet.",
+    "unavailable": {
+      "title": "This profile is not available",
+      "description": "It does not exist, it is private, or you are not allowed to see it. If you know this person, ask them to add you as a friend or to change their privacy.",
+      "home": "Go to home"
     }
   }
 }
