@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { Logo } from '@/components/brand/logo'
 import { Button } from '@/components/ui/button'
-import { MAIN_NAV, PRACTICE_HREF, TOOLS_NAV } from '@/config/navigation'
+import { FRIENDS_HREF, MAIN_NAV, PRACTICE_HREF, TOOLS_NAV } from '@/config/navigation'
+import { FriendsNavBadge } from '@/features/friends/components/friends-nav-badge'
 import { LogoutButton } from '@/features/auth/components/logout-button'
 import { NavLink } from './nav-link'
 
@@ -29,7 +30,13 @@ export async function Sidebar() {
         <ul className="flex flex-col gap-1">
           {MAIN_NAV.map(({ href, labelKey, icon: Icon }) => (
             <li key={href}>
-              <NavLink href={href} label={t(labelKey)} icon={<Icon className="size-5" />} variant="sidebar" />
+              <NavLink
+                href={href}
+                label={t(labelKey)}
+                icon={<Icon className="size-5" />}
+                variant="sidebar"
+                badge={href === FRIENDS_HREF ? <FriendsNavBadge /> : undefined}
+              />
             </li>
           ))}
         </ul>

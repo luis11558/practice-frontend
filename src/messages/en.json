@@ -16,7 +16,8 @@
     "tools": "Tools",
     "toolsLabel": "Tools",
     "metronome": "Metronome",
-    "tuner": "Tuner"
+    "tuner": "Tuner",
+    "pendingRequests": "{count, plural, one {# pending friend request} other {# pending friend requests}}"
   },
   "pages": {
     "home": {
@@ -29,8 +30,7 @@
     },
     "friends": {
       "title": "Friends",
-      "description": "This is where you'll be able to find people by nickname, send requests and see their practice if they allow it.",
-      "hint": "You can't add friends yet."
+      "description": "This is where you'll be able to find people by nickname, send requests and see their practice if they allow it."
     },
     "profile": {
       "title": "Profile",
@@ -55,6 +55,96 @@
     },
     "tuner": {
       "title": "Tuner"
+    }
+  },
+  "friends": {
+    "title": "Friends",
+    "summary": "{friends, plural, one {# friend} other {# friends}} · {requests, plural, =0 {no new requests} one {# new request} other {# new requests}}",
+    "loading": "Loading friends…",
+    "dismiss": "Dismiss notice",
+    "tabs": {
+      "label": "Friends sections",
+      "friends": "Friends · {count}",
+      "requests": "Requests"
+    },
+    "search": {
+      "label": "Search by nickname",
+      "placeholder": "Search by nickname",
+      "hint": "Type at least 3 characters. Only people who allow it can be found.",
+      "format": "Use only letters, numbers, dots and underscores.",
+      "clear": "Clear search",
+      "resultsFor": "Results for «{query}»",
+      "searching": "Searching…",
+      "count": "{count, plural, one {# result} other {# results}}",
+      "none": "We couldn't find anyone with that nickname. Only people who allow it appear in search.",
+      "error": "We couldn't search right now.",
+      "retry": "Retry",
+      "send": "Send request",
+      "sendLabel": "Send request to @{nickname}",
+      "sent": "Request sent",
+      "accept": "Accept",
+      "acceptLabel": "Accept @{nickname}",
+      "friend": "Already friends"
+    },
+    "list": {
+      "title": "Your friends"
+    },
+    "card": {
+      "streakUnit": "{count, plural, one {day streak} other {day streak}}",
+      "noStreak": "No streak",
+      "sevenDays": "7 days",
+      "statsHidden": "Private stats"
+    },
+    "remove": {
+      "action": "Remove friend",
+      "label": "Remove @{nickname}",
+      "title": "Remove @{nickname}?",
+      "body": "You will stop being friends and won't see each other's practice. You can send a request again later.",
+      "confirm": "Remove friend",
+      "keep": "Keep"
+    },
+    "requests": {
+      "title": "Requests",
+      "incomingTitle": "Received requests · {count}",
+      "outgoingTitle": "Sent · {count}",
+      "incomingEmpty": "You have no pending requests.",
+      "outgoingEmpty": "You haven't sent any pending requests.",
+      "sent": "Sent {when}",
+      "accept": "Accept",
+      "acceptLabel": "Accept @{nickname}",
+      "decline": "Decline",
+      "declineLabel": "Decline @{nickname}",
+      "cancel": "Cancel",
+      "cancelLabel": "Cancel request to @{nickname}"
+    },
+    "empty": {
+      "title": "You don't have friends yet",
+      "body": "Search for someone by nickname and send a request. You'll see their streak and practice time, as far as each person chooses to share."
+    },
+    "error": {
+      "friendsTitle": "We couldn't load your friends",
+      "requestsTitle": "We couldn't load your requests",
+      "generic": "Something went wrong. Please try again.",
+      "retry": "Retry",
+      "login": "Sign in"
+    },
+    "errors": {
+      "network": "You seem to be offline. Check your connection and try again.",
+      "unauthorized": "Your session expired. Sign in again.",
+      "generic": "Something went wrong. Please try again.",
+      "CANNOT_REQUEST_SELF": "You can't send a request to yourself.",
+      "USER_NOT_FOUND": "We couldn't find that person.",
+      "FRIEND_REQUEST_NOT_FOUND": "That request no longer exists.",
+      "FRIENDSHIP_NOT_FOUND": "That person is no longer in your friends list.",
+      "ALREADY_FRIENDS": "You are already friends.",
+      "INCOMING_REQUEST_PENDING": "That person already sent you a request: accept it from your received requests.",
+      "NOT_ADDRESSEE": "Only the person who received the request can do this.",
+      "NOT_REQUESTER": "Only the person who sent the request can do this.",
+      "REQUEST_NOT_PENDING": "That request is no longer pending.",
+      "REQUEST_COOLDOWN": "You can't send this person another request yet. Try again later.",
+      "ONBOARDING_REQUIRED": "Finish setting up your profile before adding friends.",
+      "RATE_LIMITED": "You've made too many requests. Wait a while and try again.",
+      "FRIEND_QUERY_INVALID": "That nickname isn't valid."
     }
   },
   "preferences": {

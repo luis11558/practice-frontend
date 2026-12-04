@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
-import { MAIN_NAV } from '@/config/navigation'
+import { FRIENDS_HREF, MAIN_NAV } from '@/config/navigation'
+import { FriendsNavBadge } from '@/features/friends/components/friends-nav-badge'
 import { NavLink } from './nav-link'
 import { PracticeFab } from './practice-fab'
 
@@ -28,6 +29,7 @@ export async function BottomNav() {
                 label={t(item.labelKey)}
                 icon={<item.icon className="size-5" />}
                 variant="tab"
+                badge={item.href === FRIENDS_HREF ? <FriendsNavBadge /> : undefined}
               />
             </li>
           ) : null,
