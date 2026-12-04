@@ -1,7 +1,9 @@
-import { Gauge } from 'lucide-react'
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import { EmptyState } from '@/components/layout/empty-state'
+import { TunerScreen } from '@/features/tuner/components/tuner-screen'
+import { loadTunerData } from '@/features/tuner/data'
+import { createClient } from '@/lib/supabase/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('pages.tuner')
@@ -9,16 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const t = await getTranslations('pages.tuner')
-  const common = await getTranslations('common')
+  const supabase = await createClient()
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims.sub
+  if (!userId) redirect('/login')
 
-  return (
-    <EmptyState
-      icon={<Gauge className="size-6" />}
-      badge={common('comingSoon')}
-      title={t('title')}
-      description={t('description')}
-      hint={t('hint')}
-    />
-  )
+  return <TunerScreen {...await loadTunerData(supabase, userId)} />
 }

@@ -51,14 +51,10 @@
       "hint": "Practice sessions can't be recorded yet."
     },
     "metronome": {
-      "title": "Metronome",
-      "description": "A precise metronome with BPM, time signature, subdivisions and accent that will work offline.",
-      "hint": "Not available yet."
+      "title": "Metronome"
     },
     "tuner": {
-      "title": "Tuner",
-      "description": "A chromatic tuner that uses your device's microphone to show the note and how many cents off you are.",
-      "hint": "Not available yet."
+      "title": "Tuner"
     }
   },
   "preferences": {
@@ -684,6 +680,216 @@
       "retry": "Retry",
       "login": "Sign in",
       "reset": "Reset filters"
+    }
+  },
+  "metronome": {
+    "eyebrow": "Tools",
+    "title": "Metronome",
+    "description": "A precise metronome: sound is scheduled on the browser's audio clock, not with timers.",
+    "loadFailed": "We could not read your saved settings, so we are using the defaults. Changes you make will try to save.",
+    "problem": {
+      "unsupported": "This browser does not support Web Audio, so the metronome cannot play. Try a recent version of Chrome, Edge, Firefox or Safari.",
+      "blocked": "The browser did not allow audio to start. Press the play button again."
+    },
+    "start": "Start metronome",
+    "stop": "Stop metronome",
+    "tempo": {
+      "section": "Tempo",
+      "label": "Tempo in BPM",
+      "exact": "BPM",
+      "announce": "{bpm} BPM, {name}",
+      "down": "Lower by {n} BPM",
+      "up": "Raise by {n} BPM"
+    },
+    "tempoNames": {
+      "grave": "Grave",
+      "largo": "Largo",
+      "larghetto": "Larghetto",
+      "adagio": "Adagio",
+      "andante": "Andante",
+      "moderato": "Moderato",
+      "allegro": "Allegro",
+      "vivace": "Vivace",
+      "presto": "Presto"
+    },
+    "tap": "Tap tempo",
+    "beats": {
+      "group": "Beats of the bar",
+      "item": "Beat {n}: {level}. Press to change the accent",
+      "hint": "Press a beat to change its accent: strong, normal, soft or silent."
+    },
+    "levels": {
+      "strong": "Strong",
+      "normal": "Normal",
+      "soft": "Soft",
+      "mute": "Silent"
+    },
+    "keys": "Keyboard: Space starts or stops · Arrows ±1 BPM · Shift + arrows ±5 BPM.",
+    "options": {
+      "section": "Options"
+    },
+    "signature": {
+      "label": "Time signature",
+      "other": "Other…",
+      "beats": "Beats",
+      "unit": "Note value"
+    },
+    "subdivision": {
+      "label": "Subdivision",
+      "quarter": "Quarter notes",
+      "eighth": "Eighth notes",
+      "triplet": "Triplets",
+      "sixteenth": "Sixteenth notes"
+    },
+    "sound": {
+      "label": "Sound",
+      "click": "Click",
+      "wood": "Wood",
+      "beep": "Beep"
+    },
+    "volume": "Volume",
+    "silentHint": "No sound on iPhone? Turn off the phone's silent mode. The metronome works independently of the practice timer.",
+    "save": {
+      "saved": "Settings saved.",
+      "error": "We could not save your settings. The metronome keeps working; we will try again when you change something."
+    }
+  },
+  "tuner": {
+    "eyebrow": "Tools",
+    "title": "Tuner",
+    "description": "Listens to your instrument with the microphone and shows the note, the octave and the deviation in cents. Audio is analysed on your device.",
+    "loadFailed": "We could not read your instruments or your preferences, so we are using chromatic mode with the defaults.",
+    "mic": {
+      "section": "Microphone",
+      "active": "Microphone on",
+      "stop": "Stop",
+      "retry": "Try again",
+      "prompt": {
+        "title": "Turn on the microphone",
+        "body": "The tuner listens to your instrument to work out the note and the cents. Audio is analysed on your device: it is never recorded or sent to a server. We only ask for permission when you press the button.",
+        "action": "Turn on microphone"
+      },
+      "requesting": {
+        "title": "Waiting for your permission…",
+        "body": "Accept the browser's permission prompt to continue.",
+        "action": "Waiting for permission…"
+      },
+      "denied": {
+        "title": "The microphone is blocked",
+        "body": "The browser is blocking microphone access for this site, so the tuner cannot listen.",
+        "steps": {
+          "1": "Press the lock or settings icon next to the site address.",
+          "2": "Set the microphone permission to “Allow”.",
+          "3": "Come back here and press “Try again”."
+        }
+      },
+      "no-device": {
+        "title": "We could not find a microphone",
+        "body": "The browser does not detect any audio input device.",
+        "steps": {
+          "1": "Plug in a microphone or a headset with a microphone.",
+          "2": "Check that the system recognises it and that it is not disabled.",
+          "3": "Press “Try again”."
+        }
+      },
+      "busy": {
+        "title": "The microphone is in use",
+        "body": "Another app or tab is using the microphone, or the system does not let this browser open it.",
+        "steps": {
+          "1": "Close apps or tabs that use the microphone, such as video calls or recorders.",
+          "2": "Check the system microphone permissions for your browser.",
+          "3": "Press “Try again”."
+        }
+      },
+      "ended": {
+        "title": "The microphone connection was lost",
+        "body": "The audio device was unplugged or is no longer available.",
+        "steps": {
+          "1": "Check that the microphone is still connected.",
+          "2": "If you use a Bluetooth device, check that it is on.",
+          "3": "Press “Try again”."
+        }
+      },
+      "error": {
+        "title": "We could not start the microphone",
+        "body": "An unexpected error happened while opening the audio.",
+        "steps": {
+          "1": "Reload the page.",
+          "2": "Check the browser's microphone permissions.",
+          "3": "Press “Try again”."
+        }
+      },
+      "insecure": {
+        "title": "The microphone needs a secure connection",
+        "body": "Browsers only allow the microphone on secure pages. Open PRACTICE from an address that starts with https:// (or from localhost)."
+      },
+      "unsupported": {
+        "title": "Your browser does not support the tuner",
+        "body": "Some audio features the tuner needs are missing. Try a recent version of Chrome, Edge, Firefox or Safari."
+      }
+    },
+    "mode": {
+      "label": "Mode",
+      "instrument": "Instrument",
+      "chromatic": "Chromatic",
+      "custom": "Custom"
+    },
+    "instrument": {
+      "label": "Instrument",
+      "tuning": "Tuning",
+      "customTag": "{name} (custom)",
+      "none": "You have no instruments in your profile: use chromatic mode or add one from Profile."
+    },
+    "a4": {
+      "label": "A4 reference",
+      "hint": "Between 415 and 466 Hz.",
+      "invalid": "Enter a value between 415 and 466 Hz.",
+      "saved": "A4 reference saved."
+    },
+    "reading": {
+      "section": "Reading",
+      "waiting": "Play a note to start.",
+      "chromaticHint": "Chromatic mode: we detect any note."
+    },
+    "state": {
+      "flat": "Flat",
+      "in-tune": "In tune",
+      "sharp": "Sharp"
+    },
+    "hint": {
+      "lower": "Lower the pitch a little.",
+      "raise": "Raise the pitch a little."
+    },
+    "cents": "{value} cents",
+    "hz": "{value} Hz",
+    "target": "target {value} Hz",
+    "strings": {
+      "group": "Strings",
+      "label": "String {note}",
+      "doneLabel": "String {note}, in tune",
+      "auto": "Auto",
+      "hint": "Play the open string. We detect the closest one, or pick one above."
+    },
+    "custom": {
+      "section": "Custom tuning",
+      "help": "Type the notes of your tuning from lowest to highest, for example D2 A2 D3 G3 B3 E4 or Re2 La2 Re3. You can use it right away or save it for the selected instrument.",
+      "notes": "Notes",
+      "notesInvalid": "Enter 1 to 12 valid notes separated by spaces, like D2 A2 D3.",
+      "name": "Name",
+      "nameInvalid": "Enter a name of up to 60 characters.",
+      "save": "Save tuning",
+      "needInstrument": "To save a tuning, first pick an instrument in Instrument mode.",
+      "duplicate": "You already have a tuning with that name for this instrument.",
+      "saved": "Tuning “{name}” saved.",
+      "delete": "Delete tuning",
+      "deleted": "Tuning deleted."
+    },
+    "errors": {
+      "unauthenticated": "Your session expired. Sign in again.",
+      "forbidden": "You do not have permission to make this change.",
+      "validation": "The value is not valid.",
+      "nicknameTaken": "The value is not valid.",
+      "generic": "It could not be saved. Try again."
     }
   }
 }
