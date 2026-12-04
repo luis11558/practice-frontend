@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * PRACTICE design tokens. Source of truth: design/system.md + docs/architecture/06 §2.
+ * Raw variables live in :root / .dark (next-themes toggles the `dark` class);
+ * `@theme inline` below maps them to Tailwind utilities so they follow the active theme.
+ */
+:root {
+  --capri: #00bfff;
+  --capri-50: #e8f9ff;
+  --capri-100: #c7f0ff;
+  --capri-300: #5cd3ff;
+  --capri-600: #009ad1;
+  --capri-dark: #00759f;
+  --capri-900: #003a52;
+  --capri-ink: #03222f;
+
+  --bg: #f6f9fb;
+  --surface: #ffffff;
+  --surface-2: #eff4f7;
+  --border: #dfe7ed;
+  --text: #0b1620;
+  --text-muted: #5a6b7a;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --danger-ink: #ffffff;
+
+  --mood-excellent: #00bfff;
+  --mood-motivated: #8b5cf6;
+  --mood-calm: #14b8a6;
+  --mood-normal: #94a3b8;
+  --mood-frustrated: #f97366;
+  --mood-tired: #6366f1;
+
+  --shadow-1: 0 1px 2px rgb(11 22 32 / 0.06);
+  --shadow-2: 0 8px 24px rgb(11 22 32 / 0.08);
+  --shadow-fab: 0 6px 18px rgb(0 191 255 / 0.35);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dark {
+  --capri: #1cc8ff;
+  --capri-dark: #7fddff;
+  --capri-50: #0b3a4d;
+  --capri-100: #0b3a4d;
+  --capri-300: #0a7faa;
+
+  --bg: #0a0e12;
+  --surface: #11171d;
+  --surface-2: #172028;
+  --border: #222d37;
+  --text: #eaf2f7;
+  --text-muted: #8fa1b0;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --danger-ink: #1a0707;
+
+  --shadow-1: none;
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+@theme inline {
+  --color-capri: var(--capri);
+  --color-capri-50: var(--capri-50);
+  --color-capri-100: var(--capri-100);
+  --color-capri-300: var(--capri-300);
+  --color-capri-600: var(--capri-600);
+  --color-capri-dark: var(--capri-dark);
+  --color-capri-900: var(--capri-900);
+  --color-capri-ink: var(--capri-ink);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --color-mood-excellent: var(--mood-excellent);
+  --color-mood-motivated: var(--mood-motivated);
+  --color-mood-calm: var(--mood-calm);
+  --color-mood-normal: var(--mood-normal);
+  --color-mood-frustrated: var(--mood-frustrated);
+  --color-mood-tired: var(--mood-tired);
+
+  /* shadcn semantic aliases. The primary button is capri with capri-ink text, never white. */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--capri);
+  --color-primary-foreground: var(--capri-ink);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--capri-50);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--danger-ink);
+  --color-input: var(--border);
+  --color-ring: var(--capri);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Type scale 12 / 14 / 16 / 20 / 24 / 32 / 48 / 96 (96 only for the timer). */
+  --text-3xl: 2rem;
+  --text-timer: clamp(3.5rem, 18vw, 6rem);
+
+  --radius-card: 10px;
+  --radius-sheet: 14px;
+  --shadow-card: var(--shadow-1);
+  --shadow-pop: var(--shadow-2);
+  --shadow-fab: var(--shadow-fab);
+  --ease-out-soft: var(--ease);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Numbers that change (timer, BPM, Hz, durations) must not jitter. */
+  .font-mono,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--capri);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

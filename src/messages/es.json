@@ -1,0 +1,78 @@
+{
+  "common": {
+    "appName": "PRACTICE",
+    "tagline": "Cada minuto suma.",
+    "comingSoon": "Próximamente",
+    "skipToContent": "Saltar al contenido"
+  },
+  "nav": {
+    "label": "Principal",
+    "practice": "Practicar",
+    "startPractice": "Iniciar práctica",
+    "home": "Home",
+    "stats": "Stats",
+    "friends": "Friends",
+    "profile": "Perfil",
+    "tools": "Herramientas",
+    "toolsLabel": "Herramientas",
+    "metronome": "Metrónomo",
+    "tuner": "Afinador"
+  },
+  "pages": {
+    "home": {
+      "title": "Tu bitácora",
+      "description": "Aquí verás tus últimos cinco días, tu racha y tu actividad reciente.",
+      "hint": "Todavía no hay prácticas registradas. Cuando puedas registrarlas, aparecerán aquí."
+    },
+    "stats": {
+      "title": "Estadísticas",
+      "description": "Aquí verás tu tiempo de práctica, tu mapa de actividad del año y cómo evolucionan tu enfoque y tu ánimo.",
+      "hint": "Las estadísticas se calculan a partir de tus sesiones. Aún no hay sesiones."
+    },
+    "friends": {
+      "title": "Amigos",
+      "description": "Aquí podrás buscar a otras personas por su nickname, enviar solicitudes y ver su práctica si te lo permiten.",
+      "hint": "Todavía no puedes agregar amigos."
+    },
+    "profile": {
+      "title": "Perfil",
+      "description": "Aquí podrás editar tu nombre, tu nickname, tu foto, tus instrumentos y la privacidad de tu perfil.",
+      "hint": "Tu perfil estará disponible cuando termine la sección de cuenta.",
+      "preferences": "Preferencias"
+    },
+    "practice": {
+      "title": "Práctica",
+      "description": "Aquí tendrás el cronómetro a pantalla completa para practicar, con el metrónomo y el afinador a mano.",
+      "hint": "Todavía no se pueden registrar prácticas."
+    },
+    "metronome": {
+      "title": "Metrónomo",
+      "description": "Un metrónomo preciso con BPM, compás, subdivisiones y acento, que funcionará sin conexión.",
+      "hint": "Aún no está disponible."
+    },
+    "tuner": {
+      "title": "Afinador",
+      "description": "Un afinador cromático que usa el micrófono del dispositivo para mostrarte la nota y los cents de desviación.",
+      "hint": "Aún no está disponible."
+    }
+  },
+  "preferences": {
+    "theme": "Tema",
+    "themeSystem": "Sistema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "language": "Idioma"
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "placeholder": "La pantalla de inicio de sesión estará lista muy pronto.",
+      "toRegister": "Crear una cuenta"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "placeholder": "El registro estará listo muy pronto.",
+      "toLogin": "Ya tengo una cuenta"
+    }
+  }
+}
