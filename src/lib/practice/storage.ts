@@ -6,7 +6,13 @@ export const ACTIVE_KEY = 'practice.active-session.v1'
 /** Same-tab subscribers (the `storage` event only fires in the *other* tabs). */
 export const ACTIVE_EVENT = 'practice:active-session'
 
-const segment = z.object({ start: z.number().int(), end: z.number().int().nullable() })
+// Bounded to a sane range: a tampered localStorage value must not reach `toISOString()` (RangeError) or the API.
+const timestamp = z
+  .number()
+  .int()
+  .min(Date.UTC(2000, 0, 1))
+  .max(Date.UTC(2100, 0, 1))
+const segment = z.object({ start: timestamp, end: timestamp.nullable() })
 
 const schema = z
   .object({

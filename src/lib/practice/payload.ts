@@ -1,5 +1,7 @@
 import { elapsedMs, type ActiveSession } from './session'
 
+/** The API rejects `measured_seconds` above 48 h (schemas.py); a longer run is clamped instead of becoming unsaveable. */
+export const MAX_MEASURED_SECONDS = 172_800
 export const MAX_SAVED_SECONDS = 86_400
 const MIN_STEP_SECONDS = 60
 
@@ -44,7 +46,7 @@ export function buildCreatePayload(session: ActiveSession, timezone: string): Cr
     source: 'timer',
     started_at: new Date(startedAt).toISOString(),
     ended_at: new Date(endedAt).toISOString(),
-    measured_seconds: measured,
+    measured_seconds: Math.min(measured, MAX_MEASURED_SECONDS),
     duration_seconds: clamp(session.savedSeconds ?? measured, 1, MAX_SAVED_SECONDS),
     timezone,
   }

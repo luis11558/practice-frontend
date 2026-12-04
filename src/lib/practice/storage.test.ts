@@ -7,6 +7,12 @@ const T0 = Date.UTC(2026, 2, 1, 10, 0, 0)
 const make = () =>
   startSession({ clientId: 'c0000000-0000-4000-8000-000000000001', instrumentId: 'i1', mode: 'stopwatch' }, T0)
 
+describe('active session hardening (verify T4.4/T4.5)', () => {
+  it.each([[9e15], [-1], [-9e15]])('rejects segment timestamps outside a sane range (%s)', (start) => {
+    expect(parseActiveSession(JSON.stringify({ ...make(), segments: [{ start, end: null }] }))).toBeNull()
+  })
+})
+
 describe('active session persistence', () => {
   beforeEach(() => localStorage.clear())
 
