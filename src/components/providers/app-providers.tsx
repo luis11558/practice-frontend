@@ -5,12 +5,13 @@ import { ThemeProvider } from 'next-themes'
 import { useState, type ReactNode } from 'react'
 import { makeQueryClient } from '@/lib/query/client'
 
-export function AppProviders({ children }: { children: ReactNode }) {
+/** `nonce` (from the CSP header) lets next-themes' inline no-flash script run under `strict-dynamic`. */
+export function AppProviders({ children, nonce }: { children: ReactNode; nonce?: string | undefined }) {
   // One QueryClient per browser session (created lazily, stable across re-renders).
   const [queryClient] = useState(makeQueryClient)
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider nonce={nonce} attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </ThemeProvider>
   )

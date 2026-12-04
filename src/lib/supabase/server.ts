@@ -2,9 +2,14 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { getPublicEnv, getServerEnv } from '@/lib/env'
 import { resolveServerSupabaseUrl, SUPABASE_AUTH_COOKIE_NAME } from './config'
+import { applySessionMode, SESSION_MODE_COOKIE } from './session-mode'
 
-/** Supabase client for Server Components, Server Actions and Route Handlers. */
-export async function createClient() {
+/**
+ * Supabase client for Server Components, Server Actions and Route Handlers.
+ * `sessionMode` overrides the stored marker; only the login action passes it (the marker cookie it sets
+ * is not yet visible to the client it is about to use).
+ */
+export async function createClient(options: { sessionMode?: string | undefined } = {}) {
   const publicEnv = getPublicEnv()
   const cookieStore = await cookies()
 
@@ -17,7 +22,9 @@ export async function createClient() {
         getAll: () => cookieStore.getAll(),
         setAll: (cookiesToSet) => {
           try {
-            for (const { name, value, options } of cookiesToSet) cookieStore.set(name, value, options)
+            const mode = options.sessionMode ?? cookieStore.get(SESSION_MODE_COOKIE)?.value
+            for (const { name, value, options } of cookiesToSet)
+              cookieStore.set(name, value, applySessionMode(options, mode))
           } catch {
             // Called from a Server Component: cookies are read-only there. `proxy.ts` refreshes the session.
           }

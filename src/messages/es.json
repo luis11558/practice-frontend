@@ -38,7 +38,9 @@
       "title": "Perfil",
       "description": "Aquí podrás editar tu nombre, tu nickname, tu foto, tus instrumentos y la privacidad de tu perfil.",
       "hint": "Tu perfil estará disponible cuando termine la sección de cuenta.",
-      "preferences": "Preferencias"
+      "preferences": "Preferencias",
+      "account": "Cuenta",
+      "accountHint": "Cierra la sesión en este dispositivo."
     },
     "practice": {
       "title": "Práctica",
@@ -64,15 +66,94 @@
     "language": "Idioma"
   },
   "auth": {
+    "brand": {
+      "description": "Registra tu práctica, mide tu progreso y construye el hábito, con cualquier instrumento.",
+      "footer": "Funciona en tu computador, Android y iPhone. Instálala como app."
+    },
+    "fields": {
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "name": "Nombre",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Repite la contraseña",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
+    },
     "login": {
-      "title": "Iniciar sesión",
-      "placeholder": "La pantalla de inicio de sesión estará lista muy pronto.",
-      "toRegister": "Crear una cuenta"
+      "title": "Inicia sesión",
+      "subtitle": "Bienvenido de nuevo. Tus sesiones te esperan.",
+      "submit": "Entrar",
+      "submitting": "Entrando…",
+      "remember": "Mantener sesión iniciada",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "noAccount": "¿No tienes cuenta?",
+      "toRegister": "Crear cuenta",
+      "or": "o",
+      "google": "Continuar con Google"
     },
     "register": {
-      "title": "Crear cuenta",
-      "placeholder": "El registro estará listo muy pronto.",
-      "toLogin": "Ya tengo una cuenta"
-    }
+      "title": "Crea tu cuenta",
+      "subtitle": "Gratis. Solo necesitas un correo.",
+      "submit": "Crear cuenta",
+      "submitting": "Creando cuenta…",
+      "terms": "Acepto los <b>Términos</b> y la <b>Política de privacidad</b>",
+      "hint": "Te enviaremos un correo para confirmar tu cuenta.",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "toLogin": "Inicia sesión",
+      "google": "Registrarme con Google",
+      "sentTitle": "Revisa tu correo",
+      "sentBody": "Enviamos un enlace de confirmación a {email}. Ábrelo para activar tu cuenta.",
+      "sentHint": "Si no lo ves, revisa la carpeta de spam. Si ya tenías una cuenta con este correo, inicia sesión.",
+      "back": "Volver a iniciar sesión"
+    },
+    "passwordRules": {
+      "label": "Requisitos de la contraseña",
+      "minLength": "Al menos 8 caracteres",
+      "letterAndNumber": "Una letra y un número",
+      "notCommon": "No es una contraseña común",
+      "met": "cumplido",
+      "pending": "pendiente"
+    },
+    "forgot": {
+      "title": "Recupera tu contraseña",
+      "subtitle": "Escribe tu correo y te enviaremos un enlace para crear una nueva.",
+      "submit": "Enviar enlace",
+      "submitting": "Enviando…",
+      "sentTitle": "Revisa tu correo",
+      "sentBody": "Si existe una cuenta con {email}, recibirás un enlace para restablecer tu contraseña.",
+      "back": "Volver a iniciar sesión"
+    },
+    "reset": {
+      "title": "Crea una nueva contraseña",
+      "subtitle": "Elige una contraseña que no uses en otros sitios.",
+      "submit": "Guardar contraseña",
+      "submitting": "Guardando…",
+      "invalidTitle": "El enlace no es válido o ya venció",
+      "invalidBody": "Solicita un enlace nuevo para restablecer tu contraseña.",
+      "requestNew": "Solicitar un enlace nuevo"
+    },
+    "errors": {
+      "invalidCredentials": "El correo o la contraseña no son correctos.",
+      "emailNotConfirmed": "Aún no confirmas tu correo. Revisa tu bandeja de entrada.",
+      "rateLimit": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+      "network": "No pudimos conectarnos. Revisa tu conexión e inténtalo de nuevo.",
+      "weakPassword": "La contraseña no cumple los requisitos. Usa al menos 8 caracteres con letras y números.",
+      "samePassword": "La nueva contraseña debe ser distinta de la anterior.",
+      "googleDisabled": "El inicio de sesión con Google no está disponible.",
+      "invalidLink": "El enlace no es válido o ya venció. Solicita uno nuevo.",
+      "callbackFailed": "No pudimos completar el inicio de sesión. Si acabas de confirmar tu correo, inicia sesión con tu contraseña.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "fieldErrors": {
+      "required": "Este campo es obligatorio.",
+      "invalidEmail": "Escribe un correo válido.",
+      "nameTooLong": "El nombre puede tener hasta 80 caracteres.",
+      "passwordTooShort": "Usa al menos 8 caracteres.",
+      "passwordNeedsLetterAndNumber": "Incluye al menos una letra y un número.",
+      "passwordCommon": "Esa contraseña es muy común. Elige otra.",
+      "passwordsMismatch": "Las contraseñas no coinciden.",
+      "termsRequired": "Debes aceptar los términos para continuar."
+    },
+    "logout": "Cerrar sesión"
   }
 }

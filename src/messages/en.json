@@ -38,7 +38,9 @@
       "title": "Profile",
       "description": "This is where you'll be able to edit your name, nickname, photo, instruments and profile privacy.",
       "hint": "Your profile will be available once the account section is done.",
-      "preferences": "Preferences"
+      "preferences": "Preferences",
+      "account": "Account",
+      "accountHint": "Sign out on this device."
     },
     "practice": {
       "title": "Practice",
@@ -64,15 +66,94 @@
     "language": "Language"
   },
   "auth": {
+    "brand": {
+      "description": "Log your practice, track your progress and build the habit, on any instrument.",
+      "footer": "Works on your computer, Android and iPhone. Install it as an app."
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "name": "Name",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
     "login": {
       "title": "Sign in",
-      "placeholder": "The sign-in screen will be ready very soon.",
-      "toRegister": "Create an account"
+      "subtitle": "Welcome back. Your sessions are waiting.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "remember": "Keep me signed in",
+      "forgot": "Forgot your password?",
+      "noAccount": "Don't have an account?",
+      "toRegister": "Create account",
+      "or": "or",
+      "google": "Continue with Google"
     },
     "register": {
-      "title": "Create account",
-      "placeholder": "Registration will be ready very soon.",
-      "toLogin": "I already have an account"
-    }
+      "title": "Create your account",
+      "subtitle": "Free. All you need is an email.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "terms": "I accept the <b>Terms</b> and the <b>Privacy Policy</b>",
+      "hint": "We will email you to confirm your account.",
+      "haveAccount": "Already have an account?",
+      "toLogin": "Sign in",
+      "google": "Sign up with Google",
+      "sentTitle": "Check your email",
+      "sentBody": "We sent a confirmation link to {email}. Open it to activate your account.",
+      "sentHint": "If you don't see it, check your spam folder. If you already have an account with this email, sign in.",
+      "back": "Back to sign in"
+    },
+    "passwordRules": {
+      "label": "Password requirements",
+      "minLength": "At least 8 characters",
+      "letterAndNumber": "A letter and a number",
+      "notCommon": "Not a common password",
+      "met": "met",
+      "pending": "pending"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we will send you a link to create a new one.",
+      "submit": "Send link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your email",
+      "sentBody": "If an account exists for {email}, you will receive a link to reset your password.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Create a new password",
+      "subtitle": "Choose a password you don't use anywhere else.",
+      "submit": "Save password",
+      "submitting": "Saving…",
+      "invalidTitle": "This link is invalid or has expired",
+      "invalidBody": "Request a new link to reset your password.",
+      "requestNew": "Request a new link"
+    },
+    "errors": {
+      "invalidCredentials": "The email or password is incorrect.",
+      "emailNotConfirmed": "You haven't confirmed your email yet. Check your inbox.",
+      "rateLimit": "Too many attempts. Wait a few minutes and try again.",
+      "network": "We couldn't connect. Check your connection and try again.",
+      "weakPassword": "The password doesn't meet the requirements. Use at least 8 characters with letters and numbers.",
+      "samePassword": "The new password must be different from the previous one.",
+      "googleDisabled": "Google sign-in is not available.",
+      "invalidLink": "The link is invalid or has expired. Request a new one.",
+      "callbackFailed": "We couldn't complete the sign-in. If you just confirmed your email, sign in with your password.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "fieldErrors": {
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email.",
+      "nameTooLong": "The name can have up to 80 characters.",
+      "passwordTooShort": "Use at least 8 characters.",
+      "passwordNeedsLetterAndNumber": "Include at least one letter and one number.",
+      "passwordCommon": "That password is too common. Choose another.",
+      "passwordsMismatch": "The passwords don't match.",
+      "termsRequired": "You must accept the terms to continue."
+    },
+    "logout": "Sign out"
   }
 }

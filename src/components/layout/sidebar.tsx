@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { Logo } from '@/components/brand/logo'
 import { Button } from '@/components/ui/button'
 import { MAIN_NAV, PRACTICE_HREF, TOOLS_NAV } from '@/config/navigation'
+import { LogoutButton } from '@/features/auth/components/logout-button'
 import { NavLink } from './nav-link'
 
 /** ≥1024px: 240px sidebar. 640–1023px: 72px rail (icons only, labels kept for assistive tech). Hidden on mobile. */
@@ -48,6 +49,8 @@ export async function Sidebar() {
           ))}
         </ul>
       </nav>
+
+      <LogoutButton variant="ghost" responsiveLabel className="w-full justify-center lg:justify-start" />
     </aside>
   )
 }

@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { EmptyState } from '@/components/layout/empty-state'
 import { LocaleSwitcher } from '@/components/layout/locale-switcher'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
+import { LogoutButton } from '@/features/auth/components/logout-button'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('pages.profile')
@@ -41,6 +42,16 @@ export default async function ProfilePage() {
             <LocaleSwitcher />
           </div>
         </div>
+      </section>
+      <section
+        aria-labelledby="account-heading"
+        className="rounded-card border border-border bg-surface p-6 shadow-card"
+      >
+        <h2 id="account-heading" className="mb-1 text-base font-semibold">
+          {t('account')}
+        </h2>
+        <p className="mb-4 text-sm text-text-muted">{t('accountHint')}</p>
+        <LogoutButton />
       </section>
     </div>
   )
