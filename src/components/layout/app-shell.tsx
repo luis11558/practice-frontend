@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { getTranslations } from 'next-intl/server'
+import { ActiveSessionBanner } from '@/features/practice/components/active-session-banner'
 import { BottomNav } from './bottom-nav'
 import { PracticeFab } from './practice-fab'
 import { Sidebar } from './sidebar'
@@ -21,7 +22,10 @@ export async function AppShell({ children }: { children: ReactNode }) {
         tabIndex={-1}
         className="min-w-0 flex-1 px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none sm:px-8 sm:pt-8 sm:pb-28"
       >
-        <div className="mx-auto w-full max-w-5xl">{children}</div>
+        <div className="mx-auto w-full max-w-5xl">
+          <ActiveSessionBanner />
+          {children}
+        </div>
       </main>
       <PracticeFab placement="floating" />
       <BottomNav />
