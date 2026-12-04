@@ -155,5 +155,83 @@
       "termsRequired": "Debes aceptar los términos para continuar."
     },
     "logout": "Cerrar sesión"
+  },
+  "onboarding": {
+    "metaTitle": "Configura tu cuenta",
+    "stepperLabel": "Progreso de la configuración",
+    "stepOf": "Paso {current} de {total}",
+    "steps": {
+      "profile": "Perfil",
+      "instrument": "Instrumento",
+      "privacy": "Privacidad"
+    },
+    "back": "Atrás",
+    "continue": "Continuar",
+    "finish": "Empezar a practicar",
+    "finishing": "Guardando…",
+    "profile": {
+      "title": "Cuéntanos de ti",
+      "description": "Así te verán las demás personas en PRACTICE.",
+      "nickname": "Nickname",
+      "nicknameHint": "Es tu identificador público: de 3 a 20 caracteres con letras minúsculas, números, _ y .",
+      "nicknameChecking": "Comprobando disponibilidad…",
+      "nicknameAvailable": "Este nickname está disponible.",
+      "nicknameTaken": "Ese nickname ya está en uso. Prueba con otro.",
+      "errors": {
+        "required": "Escribe un nickname.",
+        "format": "Usa de 3 a 20 caracteres: letras minúsculas, números, _ y . (sin punto al inicio ni al final)."
+      },
+      "displayName": "Nombre",
+      "country": "País (opcional)",
+      "countryNone": "Prefiero no indicarlo",
+      "timezone": "Zona horaria"
+    },
+    "instrument": {
+      "title": "¿Qué instrumento tocas?",
+      "searchLabel": "Buscar instrumento",
+      "searchPlaceholder": "p. ej. «chelo», «saxo»",
+      "families": {
+        "label": "Familias de instrumentos",
+        "all": "Todos",
+        "bowed_strings": "Cuerda frotada",
+        "plucked_strings": "Cuerda pulsada",
+        "keyboards": "Teclados",
+        "woodwinds": "Viento madera",
+        "brass": "Viento metal",
+        "percussion": "Percusión",
+        "voice": "Voz",
+        "other": "Otros"
+      },
+      "primary": "Principal",
+      "alsoPlay": "También toco",
+      "noResults": "No encontramos ningún instrumento con esa búsqueda.",
+      "summaryPrimary": "Principal: {name}",
+      "summaryOthers": "También: {names}",
+      "missingPrimary": "Elige tu instrumento principal para continuar."
+    },
+    "privacy": {
+      "title": "¿Quién puede ver tu actividad?",
+      "description": "Tú decides quién ve qué. Puedes cambiarlo cuando quieras desde tu perfil.",
+      "profileLegend": "Tu perfil",
+      "statsLegend": "Tus estadísticas",
+      "profile": {
+        "public": "Público",
+        "friends": "Solo amigos",
+        "private": "Privado"
+      },
+      "stats": {
+        "public": "Públicas",
+        "friends": "Solo amigos",
+        "private": "Privadas"
+      },
+      "note": "Tus notas nunca son públicas.",
+      "hint": "Elige quién ve tu perfil y tus estadísticas para continuar."
+    },
+    "errors": {
+      "nicknameTaken": "Ese nickname ya está en uso. Elige otro.",
+      "validation": "Revisa los datos: alguno no es válido.",
+      "unauthenticated": "Tu sesión expiró. Inicia sesión de nuevo.",
+      "generic": "No pudimos guardar tus datos. Inténtalo de nuevo."
+    }
   }
 }

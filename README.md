@@ -78,7 +78,7 @@ Email + password through Supabase Auth with Server Actions (`src/features/auth/a
 | `/auth/callback`   | yes    | PKCE `?code=` → `exchangeCodeForSession` (Google and the default Supabase email links)              |
 | logout             | no     | `logout` Server Action (sidebar and Profile → Account); local-scope sign-out, lands on `/login`     |
 
-All post-auth redirects go through `sanitizeNext` via `resolvePostAuthPath` (`src/lib/auth/post-auth.ts`), which is also the seam where T4.1c will route users without `onboarding_completed_at` to `/onboarding`. `isPublicPath` (`src/lib/auth/routes.ts`) lists `/login`, `/register`, `/forgot-password`, `/reset-password`, `/auth/*`, `/u/*`; everything else requires a session and redirects to `/login?next=...`. The `(app)` layout verifies claims again (`getClaims`) instead of trusting the proxy alone.
+All post-auth redirects go through `sanitizeNext` via `resolvePostAuthPath` (`src/lib/auth/post-auth.ts`), and `/onboarding` (T4.1c: 3-step wizard, standalone layout) which finishes through the `complete_onboarding` RPC; the `(app)` layout redirects users without `onboarding_completed_at` there (UX guard only: the column is user-writable, so it is not a security boundary), and `/onboarding` redirects completed users to `/`. `isPublicPath` (`src/lib/auth/routes.ts`) lists `/login`, `/register`, `/forgot-password`, `/reset-password`, `/auth/*`, `/u/*`; everything else requires a session and redirects to `/login?next=...`. The `(app)` layout verifies claims again (`getClaims`) instead of trusting the proxy alone.
 
 "Keep me signed in" is on by default (persistent cookies). Off sets a session-only marker cookie (`practice-session-mode`) and the auth cookies are then written without `maxAge`/`expires` (`src/lib/supabase/session-mode.ts`, applied in the server client and `proxy.ts`).
 
@@ -90,4 +90,4 @@ Email templates: the default Supabase links go through `/auth/callback` (PKCE, s
 
 ## Status
 
-Phase 3 foundation plus auth (T4.1b). Section pages are honest "coming soon" states; the onboarding wizard is T4.1c. Not installed yet on purpose: PWA/Serwist, Dexie, Recharts, TanStack persister, react-hook-form, Zustand.
+Phase 3 foundation plus auth (T4.1b). Section pages are honest "coming soon" states; the onboarding wizard (T4.1c) is in `src/features/onboarding`; custom instruments are not offered in the wizard yet. Not installed yet on purpose: PWA/Serwist, Dexie, Recharts, TanStack persister, react-hook-form, Zustand.

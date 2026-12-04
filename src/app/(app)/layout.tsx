@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { AppShell } from '@/components/layout/app-shell'
+import { isOnboardingComplete } from '@/lib/onboarding/status'
 import { createClient } from '@/lib/supabase/server'
 
 /**
@@ -11,6 +12,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const supabase = await createClient()
   const { data } = await supabase.auth.getClaims()
   if (!data?.claims) redirect('/login')
+  // UX guard only (the column is user-writable): users who have not finished onboarding go to the wizard.
+  if (!(await isOnboardingComplete(supabase))) redirect('/onboarding')
 
   return <AppShell>{children}</AppShell>
 }

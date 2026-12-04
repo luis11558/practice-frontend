@@ -155,5 +155,83 @@
       "termsRequired": "You must accept the terms to continue."
     },
     "logout": "Sign out"
+  },
+  "onboarding": {
+    "metaTitle": "Set up your account",
+    "stepperLabel": "Setup progress",
+    "stepOf": "Step {current} of {total}",
+    "steps": {
+      "profile": "Profile",
+      "instrument": "Instrument",
+      "privacy": "Privacy"
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "finish": "Start practicing",
+    "finishing": "Saving…",
+    "profile": {
+      "title": "Tell us about you",
+      "description": "This is how other people will see you on PRACTICE.",
+      "nickname": "Nickname",
+      "nicknameHint": "Your public identifier: 3 to 20 characters with lowercase letters, numbers, _ and .",
+      "nicknameChecking": "Checking availability…",
+      "nicknameAvailable": "This nickname is available.",
+      "nicknameTaken": "That nickname is already taken. Try another one.",
+      "errors": {
+        "required": "Enter a nickname.",
+        "format": "Use 3 to 20 characters: lowercase letters, numbers, _ and . (no leading or trailing dot)."
+      },
+      "displayName": "Name",
+      "country": "Country (optional)",
+      "countryNone": "I'd rather not say",
+      "timezone": "Time zone"
+    },
+    "instrument": {
+      "title": "Which instrument do you play?",
+      "searchLabel": "Search instruments",
+      "searchPlaceholder": "e.g. \"cello\", \"sax\"",
+      "families": {
+        "label": "Instrument families",
+        "all": "All",
+        "bowed_strings": "Bowed strings",
+        "plucked_strings": "Plucked strings",
+        "keyboards": "Keyboards",
+        "woodwinds": "Woodwinds",
+        "brass": "Brass",
+        "percussion": "Percussion",
+        "voice": "Voice",
+        "other": "Other"
+      },
+      "primary": "Main",
+      "alsoPlay": "I also play",
+      "noResults": "No instruments match that search.",
+      "summaryPrimary": "Main: {name}",
+      "summaryOthers": "Also: {names}",
+      "missingPrimary": "Choose your main instrument to continue."
+    },
+    "privacy": {
+      "title": "Who can see your activity?",
+      "description": "You decide who sees what. You can change it any time from your profile.",
+      "profileLegend": "Your profile",
+      "statsLegend": "Your statistics",
+      "profile": {
+        "public": "Public",
+        "friends": "Friends only",
+        "private": "Private"
+      },
+      "stats": {
+        "public": "Public",
+        "friends": "Friends only",
+        "private": "Private"
+      },
+      "note": "Your notes are never public.",
+      "hint": "Choose who sees your profile and your statistics to continue."
+    },
+    "errors": {
+      "nicknameTaken": "That nickname is already taken. Pick another one.",
+      "validation": "Check your details: one of them is not valid.",
+      "unauthenticated": "Your session expired. Sign in again.",
+      "generic": "We couldn't save your details. Please try again."
+    }
   }
 }

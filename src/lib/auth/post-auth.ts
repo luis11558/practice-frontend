@@ -4,8 +4,8 @@ import { sanitizeNext } from './routes'
  * Single place that decides where a freshly authenticated user lands (login, confirm, OAuth callback).
  * Every post-auth redirect goes through `sanitizeNext`.
  *
- * SEAM (T4.1c): users whose `profiles.onboarding_completed_at` is null must be sent to `/onboarding`
- * from here, before honouring `next`. Not implemented in T4.1b on purpose.
+ * Users who have not finished onboarding are sent to `/onboarding` by the `(app)` layout (T4.1c), so the
+ * `next` target is honoured here and the guard runs on arrival; the wizard then lands on `/`.
  */
 export function resolvePostAuthPath(next: string | null | undefined): string {
   return sanitizeNext(next)
