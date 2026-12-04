@@ -25,8 +25,7 @@
     },
     "stats": {
       "title": "Statistics",
-      "description": "This is where you'll see your practice time, your yearly activity map and how your focus and mood evolve.",
-      "hint": "Statistics are calculated from your sessions. There are no sessions yet."
+      "description": "Your practice time, your yearly activity map and how your focus and mood evolve."
     },
     "friends": {
       "title": "Friends",
@@ -343,6 +342,18 @@
       "title": "This profile is not available",
       "description": "It does not exist, it is private, or you are not allowed to see it. If you know this person, ask them to add you as a friend or to change their privacy.",
       "home": "Go to home"
+    },
+    "stats": {
+      "title": "Statistics",
+      "total": "Total time",
+      "sessions": "Sessions",
+      "last30": "Last 30 days",
+      "streak": "Current streak",
+      "record": "Best streak",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "last30Sessions": "{count, plural, one {# session} other {# sessions}}",
+      "note": "Only totals and streaks are shared: never your notes, mood or focus.",
+      "unavailable": "This person's statistics aren't available."
     }
   },
   "practice": {
@@ -541,6 +552,138 @@
       "generic": "Something went wrong loading your data. Try again.",
       "retry": "Try again",
       "login": "Sign in"
+    }
+  },
+  "stats": {
+    "title": "Statistics",
+    "asOf": "Data as of {date} · time zone {timezone}",
+    "range": "From {start} to {end}",
+    "loading": "Loading your statistics…",
+    "period": {
+      "label": "Period",
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "6m": "6 months",
+      "1y": "1 year",
+      "all": "All time",
+      "custom": "Custom",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "errors": {
+        "incomplete": "Pick a start date and an end date.",
+        "order": "The start date can't be after the end date.",
+        "future": "The end date can't be in the future.",
+        "tooLong": "The range can't exceed 10 years."
+      }
+    },
+    "instrument": {
+      "label": "Instrument",
+      "all": "All"
+    },
+    "kpi": {
+      "hours": "Total hours",
+      "sessions": "Sessions",
+      "avg": "Average length",
+      "streak": "Current streak",
+      "best": "Best streak",
+      "vsPrevious": "{delta} vs. previous period",
+      "noBase": "No previous period to compare with",
+      "allTime": "All time",
+      "perSession": "per session",
+      "bestEnd": "Ended on {date}",
+      "noRecord": "No streak yet"
+    },
+    "heatmap": {
+      "title": "Activity map · last year",
+      "less": "Less",
+      "more": "More",
+      "groupLabel": "Practice days of the last year",
+      "hint": "Select a day to see its date, sessions and time practiced.",
+      "empty": "There are no practice days in the last year yet.",
+      "sessions": "{count, plural, one {# session} other {# sessions}}",
+      "cell": "{date}: {sessions}, {time}",
+      "none": "{date}: no practice",
+      "showTable": "View as table",
+      "showMap": "View map",
+      "summary": "{days, plural, =0 {No practice days in the last year} one {# practice day in the last year} other {# practice days in the last year}}",
+      "tableDate": "Date",
+      "tableSessions": "Sessions",
+      "tableTime": "Time"
+    },
+    "time": {
+      "title": "Time practiced",
+      "chartLabel": "Time practiced per period; use the arrow keys to move through it",
+      "hint": "Select a bar to see its details.",
+      "empty": "There is no practice in this period.",
+      "sessions": "{count, plural, one {# session} other {# sessions}}",
+      "week": "Week of {date}",
+      "point": "{label}: {time} · {sessions}",
+      "average": "Average {time} per day",
+      "best": "Best day: {date} ({time})",
+      "vsPrevious": "{delta} vs. previous period",
+      "showTable": "View as table",
+      "showChart": "View chart",
+      "tableDate": "Period",
+      "tableSessions": "Sessions",
+      "tableTime": "Time"
+    },
+    "compare": {
+      "title": "Comparisons",
+      "week": "This week",
+      "weekPrevious": "Previous week",
+      "month": "This month",
+      "monthPrevious": "Previous month",
+      "delta": "{delta} vs. the same days",
+      "noBase": "No practice in the previous period to compare with.",
+      "full": "Full: {time}",
+      "note": "The same elapsed days of each period are compared, so a week in progress doesn't look like a drop."
+    },
+    "instruments": {
+      "title": "Sessions per instrument",
+      "empty": "No sessions in this period.",
+      "sessions": "{count, plural, one {# session} other {# sessions}}",
+      "row": "{time} · {sessions}"
+    },
+    "focus": {
+      "title": "Focus",
+      "average": "Average",
+      "empty": "You haven't logged focus in this period yet.",
+      "distribution": "Level distribution",
+      "trend": "Trend",
+      "trendNeedsMore": "The trend appears once there is focus at two or more points in the period.",
+      "trendLabel": "Average focus trend: from {from} to {to}",
+      "trendPoint": "{label}: {value}",
+      "tableDate": "Period",
+      "tableAverage": "Average"
+    },
+    "mood": {
+      "title": "Mood",
+      "predominant": "Mostly: {mood}",
+      "empty": "You haven't logged your mood in this period yet.",
+      "distribution": "Distribution",
+      "evolution": "Trend",
+      "evolutionNeedsMore": "The trend appears once there is mood at two or more points in the period.",
+      "relation": "Mood and practice length",
+      "relationRow": "With mood {mood} you practice {time} on average.",
+      "relationNeedsMore": "This relation appears with at least {min} sessions with a mood. You have {count}.",
+      "tableDate": "Period"
+    },
+    "empty": {
+      "title": "No statistics yet",
+      "body": "Once you finish your first practice you'll see your time, your activity map and how your focus and mood evolve here.",
+      "cta": "Start practicing"
+    },
+    "error": {
+      "title": "We couldn't load your statistics",
+      "network": "There is no connection to the server. Check your connection and try again.",
+      "unauthorized": "Your session expired. Sign in again.",
+      "range": "That date range isn't valid. Pick another period.",
+      "generic": "Something went wrong loading your data. Try again.",
+      "retry": "Retry",
+      "login": "Sign in",
+      "reset": "Reset filters"
     }
   }
 }

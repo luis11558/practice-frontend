@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server'
+import { PublicStatsBlock } from '@/features/stats/components/public-stats'
 import type { PublicCard } from '@/lib/profile/rules'
+import type { PublicStats } from '@/lib/stats/public'
 
 /** Read-only public card. Only the fields `public_profile_card` returns exist here: no email, timezone or notes. */
 export async function PublicProfileCard({
@@ -7,11 +9,13 @@ export async function PublicProfileCard({
   avatarUrl,
   country,
   memberSince,
+  stats,
 }: {
   card: PublicCard
   avatarUrl: string | null
   country: string | null
   memberSince: string
+  stats: PublicStats | null
 }) {
   const t = await getTranslations('publicProfile')
   const name = card.displayName ?? card.nickname
@@ -62,6 +66,8 @@ export async function PublicProfileCard({
           </ul>
         )}
       </section>
+
+      <PublicStatsBlock stats={stats} />
     </article>
   )
 }
