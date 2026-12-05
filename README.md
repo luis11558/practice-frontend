@@ -63,7 +63,7 @@ src/
 ├── app/            routes: (app) shell + sections, (auth) screens, globals.css (design tokens)
 ├── proxy.ts        session refresh (getClaims) + guards for (app) routes
 ├── components/     ui (shadcn), layout (shell, nav, FAB), brand, providers
-├── features/       one domain per folder: auth, onboarding, instruments (shared picker), profile
+├── features/       one domain per folder: auth, onboarding, instruments (shared picker), profile, friends
 ├── lib/            supabase/, api/, query/, auth/, env.ts
 ├── i18n/           next-intl request config, locale resolution (cookie -> Accept-Language -> es)
 ├── messages/       es.json, en.json
@@ -99,6 +99,12 @@ Email templates: the default Supabase links go through `/auth/callback` (PKCE, s
 `/profile` (`src/app/(app)/profile/page.tsx`) reads the own profile, settings, preferences and instruments under RLS (`src/features/profile/data.ts`) and renders: public data (photo, name, nickname with `is_nickname_available`, bio ≤ 280, optional country; the registration date is read-only), the instrument picker (reuses `InstrumentPicker` and the selection rules of `lib/onboarding/rules`; saves through the `set_instruments` RPC; custom instruments are inserted as own rows with `sort_order` 1000), and preferences that save on change (language -> `user_settings.locale` + `NEXT_LOCALE` cookie, theme, note names and A4 -> `practice_preferences`, profile/stats visibility, searchable). Photos go straight to the `avatars` bucket (`<uid>/avatar-<timestamp>.<ext>`, JPG/PNG/WebP up to 2 MB, validated in the browser and by Storage); pure rules live in `src/lib/profile/rules.ts`.
 
 `/u/[nickname]` is public to the router but reads only `public_profile_card` (SQL decides visibility). Anonymous visitors are sent to `/login?next=...`; unknown, private and not-visible profiles all render the same 404 (`not-found.tsx`). The shared stats block comes from `public_profile_stats` (visibility is decided in SQL: profile AND stats). The daily goal is not part of this screen yet (Goals module).
+
+## Friends (T4.11)
+
+`/friends` (`src/features/friends`, rules in `src/lib/friends`) is the screen of mockup 06 on top of the friends API (`GET /v1/friends`, `GET /v1/friend-requests?box=`, `GET /v1/users/search`, `POST /v1/friend-requests`, `POST /v1/friend-requests/{id}/accept|decline|cancel`, `DELETE /v1/friends/{nickname}`; payloads validated with zod): nickname search (300 ms debounce, nothing is sent below 3 valid characters, one action per result by relationship: send, request sent, accept, already friends), friend cards (photo from the `avatars` bucket through `avatarPublicUrl`, nickname, primary instrument, current streak and last-7-days time, or a "Private stats" pill when that friend hides stats; each card links to `/u/<nickname>`), received requests (accept / decline) and sent ones (cancel), and a confirmation (Radix `AlertDialog`: focus trap, Escape, focus returns to the trigger) before removing a friend. Every action is optimistic with rollback on failure and a refetch afterwards; errors are mapped from the API `code` to localized sentences (never the raw message); stale-state errors (the other person acted first) refetch. Below 1024px the two lists are tabs, on desktop they sit side by side. The Friends nav item shows a badge with the pending received requests (the same query as the screen, 30 s fresh; nothing is shown for 0 or on error). Honest empty states, skeletons and an error state with retry; no demo data. People only appear in search if they enabled "Let people find me by searching for my nickname" in their profile.
+
+Manual check with two accounts: sign in as A in one browser and as B in a private window, both with finished onboarding; in B's profile enable the search option; as A search for B's nickname and send the request; as B open Friends, accept; both see each other with streak and 7-day time (according to each one's stats visibility); remove the friend from either side.
 
 ## Practice: timer and session recording (T4.4, T4.5)
 

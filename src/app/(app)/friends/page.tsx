@@ -1,24 +1,12 @@
-import { Users } from 'lucide-react'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import { EmptyState } from '@/components/layout/empty-state'
+import { FriendsScreen } from '@/features/friends/components/friends-screen'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('pages.friends')
-  return { title: t('title') }
+  return { title: t('title'), description: t('description') }
 }
 
-export default async function Page() {
-  const t = await getTranslations('pages.friends')
-  const common = await getTranslations('common')
-
-  return (
-    <EmptyState
-      icon={<Users className="size-6" />}
-      badge={common('comingSoon')}
-      title={t('title')}
-      description={t('description')}
-      hint={t('hint')}
-    />
-  )
+export default function Page() {
+  return <FriendsScreen />
 }

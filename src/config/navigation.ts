@@ -23,6 +23,7 @@ export const TOOLS_NAV: readonly NavItem[] = [
 ]
 
 export const PRACTICE_HREF = '/practice'
+export const FRIENDS_HREF = '/friends'
 
 /** `/` matches only itself; every other item also matches its nested routes. */
 export function isNavItemActive(pathname: string, href: string): boolean {

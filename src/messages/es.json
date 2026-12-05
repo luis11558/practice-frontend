@@ -16,7 +16,8 @@
     "tools": "Herramientas",
     "toolsLabel": "Herramientas",
     "metronome": "Metrónomo",
-    "tuner": "Afinador"
+    "tuner": "Afinador",
+    "pendingRequests": "{count, plural, one {# solicitud de amistad pendiente} other {# solicitudes de amistad pendientes}}"
   },
   "pages": {
     "home": {
@@ -29,8 +30,7 @@
     },
     "friends": {
       "title": "Amigos",
-      "description": "Aquí podrás buscar a otras personas por su nickname, enviar solicitudes y ver su práctica si te lo permiten.",
-      "hint": "Todavía no puedes agregar amigos."
+      "description": "Aquí podrás buscar a otras personas por su nickname, enviar solicitudes y ver su práctica si te lo permiten."
     },
     "profile": {
       "title": "Perfil",
@@ -55,6 +55,96 @@
     },
     "tuner": {
       "title": "Afinador"
+    }
+  },
+  "friends": {
+    "title": "Amigos",
+    "summary": "{friends, plural, one {# amigo} other {# amigos}} · {requests, plural, =0 {sin solicitudes nuevas} one {# solicitud nueva} other {# solicitudes nuevas}}",
+    "loading": "Cargando amigos…",
+    "dismiss": "Cerrar aviso",
+    "tabs": {
+      "label": "Secciones de amigos",
+      "friends": "Amigos · {count}",
+      "requests": "Solicitudes"
+    },
+    "search": {
+      "label": "Buscar por nickname",
+      "placeholder": "Buscar por nickname",
+      "hint": "Escribe al menos 3 caracteres. Solo aparecen las personas que permiten que las encuentren.",
+      "format": "Usa solo letras, números, punto y guion bajo.",
+      "clear": "Borrar búsqueda",
+      "resultsFor": "Resultados para «{query}»",
+      "searching": "Buscando…",
+      "count": "{count, plural, one {# resultado} other {# resultados}}",
+      "none": "No encontramos a nadie con ese nickname. Solo aparecen las personas que permiten que las encuentren al buscar.",
+      "error": "No pudimos buscar ahora.",
+      "retry": "Reintentar",
+      "send": "Enviar solicitud",
+      "sendLabel": "Enviar solicitud a @{nickname}",
+      "sent": "Solicitud enviada",
+      "accept": "Aceptar",
+      "acceptLabel": "Aceptar a @{nickname}",
+      "friend": "Ya son amigos"
+    },
+    "list": {
+      "title": "Tus amigos"
+    },
+    "card": {
+      "streakUnit": "{count, plural, one {día de racha} other {días de racha}}",
+      "noStreak": "Sin racha",
+      "sevenDays": "7 días",
+      "statsHidden": "Estadísticas privadas"
+    },
+    "remove": {
+      "action": "Quitar amigo",
+      "label": "Quitar a @{nickname}",
+      "title": "¿Quitar a @{nickname}?",
+      "body": "Dejarán de ser amigos y ya no verán la práctica del otro. Podrás enviar una solicitud de nuevo.",
+      "confirm": "Quitar amigo",
+      "keep": "Conservar"
+    },
+    "requests": {
+      "title": "Solicitudes",
+      "incomingTitle": "Solicitudes recibidas · {count}",
+      "outgoingTitle": "Enviadas · {count}",
+      "incomingEmpty": "No tienes solicitudes pendientes.",
+      "outgoingEmpty": "No has enviado solicitudes pendientes.",
+      "sent": "Enviada {when}",
+      "accept": "Aceptar",
+      "acceptLabel": "Aceptar a @{nickname}",
+      "decline": "Rechazar",
+      "declineLabel": "Rechazar a @{nickname}",
+      "cancel": "Cancelar",
+      "cancelLabel": "Cancelar solicitud a @{nickname}"
+    },
+    "empty": {
+      "title": "Todavía no tienes amigos",
+      "body": "Busca a alguien por su nickname y envíale una solicitud. Verás su racha y su tiempo de práctica según lo que cada persona decida compartir."
+    },
+    "error": {
+      "friendsTitle": "No pudimos cargar tus amigos",
+      "requestsTitle": "No pudimos cargar las solicitudes",
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "login": "Iniciar sesión"
+    },
+    "errors": {
+      "network": "Parece que no hay conexión. Revisa tu red e inténtalo de nuevo.",
+      "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "CANNOT_REQUEST_SELF": "No puedes enviarte una solicitud a ti mismo.",
+      "USER_NOT_FOUND": "No encontramos a esa persona.",
+      "FRIEND_REQUEST_NOT_FOUND": "Esa solicitud ya no existe.",
+      "FRIENDSHIP_NOT_FOUND": "Esa persona ya no está en tu lista de amigos.",
+      "ALREADY_FRIENDS": "Ya son amigos.",
+      "INCOMING_REQUEST_PENDING": "Esa persona ya te envió una solicitud: acéptala desde tus solicitudes recibidas.",
+      "NOT_ADDRESSEE": "Solo quien recibe la solicitud puede hacer esto.",
+      "NOT_REQUESTER": "Solo quien envió la solicitud puede hacer esto.",
+      "REQUEST_NOT_PENDING": "Esa solicitud ya no está pendiente.",
+      "REQUEST_COOLDOWN": "Todavía no puedes enviar otra solicitud a esta persona. Inténtalo más adelante.",
+      "ONBOARDING_REQUIRED": "Termina de configurar tu perfil antes de agregar amigos.",
+      "RATE_LIMITED": "Hiciste demasiadas solicitudes. Espera un rato e inténtalo de nuevo.",
+      "FRIEND_QUERY_INVALID": "Ese nickname no es válido."
     }
   },
   "preferences": {
