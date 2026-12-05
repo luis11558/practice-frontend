@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
+import { OfflineSnapshot } from '@/features/offline/components/offline-snapshot'
 import { PracticeScreen } from '@/features/practice/components/practice-screen'
 import { loadPracticeData } from '@/features/practice/data'
 import { createClient } from '@/lib/supabase/server'
@@ -17,5 +18,10 @@ export default async function Page() {
   if (!userId) redirect('/login')
 
   const data = await loadPracticeData(supabase, userId)
-  return <PracticeScreen {...data} />
+  return (
+    <>
+      <OfflineSnapshot name="practice" data={data} />
+      <PracticeScreen {...data} />
+    </>
+  )
 }

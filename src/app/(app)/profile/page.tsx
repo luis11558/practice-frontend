@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation'
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { buttonVariants } from '@/components/ui/button'
+import { InstallCard } from '@/features/offline/components/install-card'
+import { OfflineSnapshot } from '@/features/offline/components/offline-snapshot'
 import { LogoutButton } from '@/features/auth/components/logout-button'
 import { InstrumentsSection } from '@/features/profile/components/instruments-section'
 import { PreferencesForm } from '@/features/profile/components/preferences-form'
@@ -85,6 +87,9 @@ export default async function ProfilePage() {
           </Link>
         ) : null}
       </header>
+
+      <OfflineSnapshot name="profile" data={{ displayName: profile.displayName, nickname: profile.nickname }} />
+      <InstallCard />
 
       <Section id="identity-heading" title={t('identity')} description={t('identityHint')}>
         <ProfileForm

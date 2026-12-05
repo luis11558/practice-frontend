@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
+import { OfflineSnapshot } from '@/features/offline/components/offline-snapshot'
 import { TunerScreen } from '@/features/tuner/components/tuner-screen'
 import { loadTunerData } from '@/features/tuner/data'
 import { createClient } from '@/lib/supabase/server'
@@ -16,5 +17,11 @@ export default async function Page() {
   const userId = claims?.claims.sub
   if (!userId) redirect('/login')
 
-  return <TunerScreen {...await loadTunerData(supabase, userId)} />
+  const data = await loadTunerData(supabase, userId)
+  return (
+    <>
+      {data.loadFailed ? null : <OfflineSnapshot name="tuner" data={data} />}
+      <TunerScreen {...data} />
+    </>
+  )
 }

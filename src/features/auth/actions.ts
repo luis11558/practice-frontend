@@ -144,7 +144,8 @@ export async function signInWithGoogle(form: FormData): Promise<void> {
 export async function logout(): Promise<void> {
   try {
     const supabase = await createClient()
-    // Local scope: signs out this device only. When the offline cache lands (Phase 4) clear it here too.
+    // Local scope: signs out this device only. The offline data of this account (IndexedDB, query cache, active
+    // practice, worker caches) is wiped by `LogoutForm` in the browser before this action runs.
     await supabase.auth.signOut({ scope: 'local' })
   } catch {
     // supabase-js clears the local session even when the revoke call fails; we still land on /login.

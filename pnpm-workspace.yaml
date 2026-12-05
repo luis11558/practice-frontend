@@ -5,8 +5,11 @@ minimumReleaseAgeExclude:
   - next-intl@4.16.3
   - prettier@3.10.2
   - shadcn@4.24.0
+  - fake-indexeddb@6.2.9
 # Build scripts: only what the app needs. @parcel/watcher and @swc/core come in via the shadcn CLI
 # and are not needed at runtime or build time.
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
+  # esbuild ships its binary as an optional platform package; the postinstall is only an optimisation.
+  esbuild: false

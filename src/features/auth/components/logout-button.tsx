@@ -1,10 +1,8 @@
-import { LogOut } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
-import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 import { logout } from '../actions'
+import { LogoutForm } from './logout-form'
 
-/** Sign-out form (Server Action). `iconOnly` keeps the label for assistive tech (sidebar rail). */
+/** Sign-out form (Server Action behind a client wrapper that wipes the device's offline data first). */
 export async function LogoutButton({
   variant = 'outline',
   className,
@@ -17,11 +15,12 @@ export async function LogoutButton({
 }) {
   const t = await getTranslations('auth')
   return (
-    <form action={logout}>
-      <Button type="submit" variant={variant} className={cn(className)}>
-        <LogOut aria-hidden="true" />
-        <span className={cn(responsiveLabel && 'sr-only lg:not-sr-only')}>{t('logout')}</span>
-      </Button>
-    </form>
+    <LogoutForm
+      action={logout}
+      label={t('logout')}
+      variant={variant}
+      className={className}
+      responsiveLabel={responsiveLabel}
+    />
   )
 }
