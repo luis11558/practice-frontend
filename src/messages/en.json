@@ -1,0 +1,78 @@
+{
+  "common": {
+    "appName": "PRACTICE",
+    "tagline": "Every minute counts.",
+    "comingSoon": "Coming soon",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Main",
+    "practice": "Practice",
+    "startPractice": "Start practice",
+    "home": "Home",
+    "stats": "Stats",
+    "friends": "Friends",
+    "profile": "Profile",
+    "tools": "Tools",
+    "toolsLabel": "Tools",
+    "metronome": "Metronome",
+    "tuner": "Tuner"
+  },
+  "pages": {
+    "home": {
+      "title": "Your logbook",
+      "description": "This is where you'll see your last five days, your streak and your recent activity.",
+      "hint": "No practice sessions yet. Once you can log them, they will show up here."
+    },
+    "stats": {
+      "title": "Statistics",
+      "description": "This is where you'll see your practice time, your yearly activity map and how your focus and mood evolve.",
+      "hint": "Statistics are calculated from your sessions. There are no sessions yet."
+    },
+    "friends": {
+      "title": "Friends",
+      "description": "This is where you'll be able to find people by nickname, send requests and see their practice if they allow it.",
+      "hint": "You can't add friends yet."
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "This is where you'll be able to edit your name, nickname, photo, instruments and profile privacy.",
+      "hint": "Your profile will be available once the account section is done.",
+      "preferences": "Preferences"
+    },
+    "practice": {
+      "title": "Practice",
+      "description": "This is where you'll get the full-screen timer to practice, with the metronome and tuner at hand.",
+      "hint": "Practice sessions can't be recorded yet."
+    },
+    "metronome": {
+      "title": "Metronome",
+      "description": "A precise metronome with BPM, time signature, subdivisions and accent that will work offline.",
+      "hint": "Not available yet."
+    },
+    "tuner": {
+      "title": "Tuner",
+      "description": "A chromatic tuner that uses your device's microphone to show the note and how many cents off you are.",
+      "hint": "Not available yet."
+    }
+  },
+  "preferences": {
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "placeholder": "The sign-in screen will be ready very soon.",
+      "toRegister": "Create an account"
+    },
+    "register": {
+      "title": "Create account",
+      "placeholder": "Registration will be ready very soon.",
+      "toLogin": "I already have an account"
+    }
+  }
+}

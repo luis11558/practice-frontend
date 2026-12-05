@@ -1,0 +1,19 @@
+# Development image for practice-frontend (used by practice-backend/docker-compose.yml,
+# build context ../practice-frontend; /app/node_modules and /app/.next are named volumes).
+FROM node:26-alpine
+
+# Node 26 no longer bundles corepack.
+RUN npm i -g pnpm@12
+
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# Dependency layer first so it is cached until the lockfile changes. A named volume mounted
+# on /app/node_modules is seeded from this layer the first time it is created.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY . .
+
+EXPOSE 3000
+CMD ["pnpm", "dev", "--hostname", "0.0.0.0"]

@@ -1,0 +1,12 @@
+minimumReleaseAgeExclude:
+  - '@eloqnt/format-json@0.1.2'
+  - '@shadcn/registry@0.3.0'
+  - lucide-react@1.87.0
+  - next-intl@4.16.3
+  - prettier@3.10.2
+  - shadcn@4.24.0
+# Build scripts: only what the app needs. @parcel/watcher and @swc/core come in via the shadcn CLI
+# and are not needed at runtime or build time.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false

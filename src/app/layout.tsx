@@ -1,0 +1,40 @@
+import type { Metadata, Viewport } from 'next'
+import { GeistMono } from 'geist/font/mono'
+import { GeistSans } from 'geist/font/sans'
+import { NextIntlClientProvider } from 'next-intl'
+import { getLocale, getTranslations } from 'next-intl/server'
+import type { ReactNode } from 'react'
+import { AppProviders } from '@/components/providers/app-providers'
+import { cn } from '@/lib/utils'
+import './globals.css'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('common')
+  return {
+    title: { default: t('appName'), template: `%s · ${t('appName')}` },
+    description: t('tagline'),
+  }
+}
+
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F6F9FB' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A0E12' },
+  ],
+}
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const locale = await getLocale()
+
+  return (
+    // suppressHydrationWarning: next-themes sets the `dark` class before hydration (no flash).
+    <html lang={locale} suppressHydrationWarning className={cn(GeistSans.variable, GeistMono.variable)}>
+      <body className="min-h-dvh antialiased">
+        <NextIntlClientProvider>
+          <AppProviders>{children}</AppProviders>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  )
+}
