@@ -51,14 +51,10 @@
       "hint": "Todavía no se pueden registrar prácticas."
     },
     "metronome": {
-      "title": "Metrónomo",
-      "description": "Un metrónomo preciso con BPM, compás, subdivisiones y acento, que funcionará sin conexión.",
-      "hint": "Aún no está disponible."
+      "title": "Metrónomo"
     },
     "tuner": {
-      "title": "Afinador",
-      "description": "Un afinador cromático que usa el micrófono del dispositivo para mostrarte la nota y los cents de desviación.",
-      "hint": "Aún no está disponible."
+      "title": "Afinador"
     }
   },
   "preferences": {
@@ -684,6 +680,216 @@
       "retry": "Reintentar",
       "login": "Iniciar sesión",
       "reset": "Restablecer filtros"
+    }
+  },
+  "metronome": {
+    "eyebrow": "Herramientas",
+    "title": "Metrónomo",
+    "description": "Un metrónomo preciso: el sonido se programa con el reloj de audio del navegador, no con temporizadores.",
+    "loadFailed": "No pudimos leer tus ajustes guardados, así que usamos los valores por defecto. Los cambios que hagas intentarán guardarse.",
+    "problem": {
+      "unsupported": "Este navegador no admite Web Audio, así que el metrónomo no puede sonar. Prueba con una versión reciente de Chrome, Edge, Firefox o Safari.",
+      "blocked": "El navegador no permitió iniciar el audio. Pulsa de nuevo el botón de reproducir."
+    },
+    "start": "Iniciar metrónomo",
+    "stop": "Detener metrónomo",
+    "tempo": {
+      "section": "Tempo",
+      "label": "Tempo en BPM",
+      "exact": "BPM",
+      "announce": "{bpm} BPM, {name}",
+      "down": "Bajar {n} BPM",
+      "up": "Subir {n} BPM"
+    },
+    "tempoNames": {
+      "grave": "Grave",
+      "largo": "Largo",
+      "larghetto": "Larghetto",
+      "adagio": "Adagio",
+      "andante": "Andante",
+      "moderato": "Moderato",
+      "allegro": "Allegro",
+      "vivace": "Vivace",
+      "presto": "Presto"
+    },
+    "tap": "Tap tempo",
+    "beats": {
+      "group": "Pulsos del compás",
+      "item": "Pulso {n}: {level}. Pulsa para cambiar el acento",
+      "hint": "Pulsa un pulso para cambiar su acento: fuerte, normal, suave o silencio."
+    },
+    "levels": {
+      "strong": "Fuerte",
+      "normal": "Normal",
+      "soft": "Suave",
+      "mute": "Silencio"
+    },
+    "keys": "Teclado: Espacio inicia o detiene · Flechas ±1 BPM · Mayús + flechas ±5 BPM.",
+    "options": {
+      "section": "Opciones"
+    },
+    "signature": {
+      "label": "Compás",
+      "other": "Otro…",
+      "beats": "Pulsos",
+      "unit": "Figura"
+    },
+    "subdivision": {
+      "label": "Subdivisión",
+      "quarter": "Negras",
+      "eighth": "Corcheas",
+      "triplet": "Tresillos",
+      "sixteenth": "Semicorcheas"
+    },
+    "sound": {
+      "label": "Sonido",
+      "click": "Click",
+      "wood": "Madera",
+      "beep": "Beep"
+    },
+    "volume": "Volumen",
+    "silentHint": "¿No suena en iPhone? Desactiva el modo silencio del teléfono. El metrónomo funciona de forma independiente del cronómetro de práctica.",
+    "save": {
+      "saved": "Ajustes guardados.",
+      "error": "No se pudieron guardar tus ajustes. El metrónomo sigue funcionando; lo intentaremos de nuevo cuando cambies algo."
+    }
+  },
+  "tuner": {
+    "eyebrow": "Herramientas",
+    "title": "Afinador",
+    "description": "Escucha tu instrumento con el micrófono y muestra la nota, la octava y la desviación en cents. El audio se analiza en tu dispositivo.",
+    "loadFailed": "No pudimos leer tus instrumentos o tus preferencias, así que usamos el modo cromático con los valores por defecto.",
+    "mic": {
+      "section": "Micrófono",
+      "active": "Micrófono activo",
+      "stop": "Detener",
+      "retry": "Intentar de nuevo",
+      "prompt": {
+        "title": "Activa el micrófono",
+        "body": "El afinador escucha el sonido de tu instrumento para calcular la nota y los cents. El audio se analiza en tu dispositivo: no se graba ni se envía a ningún servidor. Solo pediremos el permiso cuando pulses el botón.",
+        "action": "Activar micrófono"
+      },
+      "requesting": {
+        "title": "Esperando tu permiso…",
+        "body": "Acepta el aviso de permiso del navegador para continuar.",
+        "action": "Esperando permiso…"
+      },
+      "denied": {
+        "title": "El micrófono está bloqueado",
+        "body": "El navegador tiene bloqueado el acceso al micrófono para este sitio, así que el afinador no puede escuchar.",
+        "steps": {
+          "1": "Pulsa el icono de candado o de ajustes junto a la dirección del sitio.",
+          "2": "Cambia el permiso de micrófono a «Permitir».",
+          "3": "Vuelve aquí y pulsa «Intentar de nuevo»."
+        }
+      },
+      "no-device": {
+        "title": "No encontramos un micrófono",
+        "body": "El navegador no detecta ningún dispositivo de entrada de audio.",
+        "steps": {
+          "1": "Conecta un micrófono o unos auriculares con micrófono.",
+          "2": "Comprueba que el sistema lo reconoce y que no está desactivado.",
+          "3": "Pulsa «Intentar de nuevo»."
+        }
+      },
+      "busy": {
+        "title": "El micrófono está en uso",
+        "body": "Otra aplicación o pestaña está usando el micrófono, o el sistema no deja que este navegador lo abra.",
+        "steps": {
+          "1": "Cierra las aplicaciones o pestañas que usen el micrófono, como videollamadas o grabadoras.",
+          "2": "Revisa los permisos de micrófono del sistema para tu navegador.",
+          "3": "Pulsa «Intentar de nuevo»."
+        }
+      },
+      "ended": {
+        "title": "Se perdió la conexión con el micrófono",
+        "body": "El dispositivo de audio se desconectó o dejó de estar disponible.",
+        "steps": {
+          "1": "Comprueba que el micrófono sigue conectado.",
+          "2": "Si usas un dispositivo Bluetooth, revisa que esté encendido.",
+          "3": "Pulsa «Intentar de nuevo»."
+        }
+      },
+      "error": {
+        "title": "No pudimos iniciar el micrófono",
+        "body": "Ocurrió un error inesperado al abrir el audio.",
+        "steps": {
+          "1": "Recarga la página.",
+          "2": "Comprueba los permisos de micrófono del navegador.",
+          "3": "Pulsa «Intentar de nuevo»."
+        }
+      },
+      "insecure": {
+        "title": "El micrófono necesita una conexión segura",
+        "body": "Los navegadores solo permiten usar el micrófono en páginas seguras. Abre PRACTICE desde una dirección que empiece por https:// (o desde localhost)."
+      },
+      "unsupported": {
+        "title": "Tu navegador no admite el afinador",
+        "body": "Faltan funciones de audio que el afinador necesita. Prueba con una versión reciente de Chrome, Edge, Firefox o Safari."
+      }
+    },
+    "mode": {
+      "label": "Modo",
+      "instrument": "Instrumento",
+      "chromatic": "Cromático",
+      "custom": "Personalizada"
+    },
+    "instrument": {
+      "label": "Instrumento",
+      "tuning": "Afinación",
+      "customTag": "{name} (personalizada)",
+      "none": "No tienes instrumentos en tu perfil: usa el modo cromático o añade uno desde Perfil."
+    },
+    "a4": {
+      "label": "Referencia A4",
+      "hint": "Entre 415 y 466 Hz.",
+      "invalid": "Escribe un valor entre 415 y 466 Hz.",
+      "saved": "Referencia A4 guardada."
+    },
+    "reading": {
+      "section": "Lectura",
+      "waiting": "Toca una nota para empezar.",
+      "chromaticHint": "Modo cromático: detectamos cualquier nota."
+    },
+    "state": {
+      "flat": "Bajo",
+      "in-tune": "Afinado",
+      "sharp": "Alto"
+    },
+    "hint": {
+      "lower": "Baja un poco el tono.",
+      "raise": "Sube un poco el tono."
+    },
+    "cents": "{value} cents",
+    "hz": "{value} Hz",
+    "target": "objetivo {value} Hz",
+    "strings": {
+      "group": "Cuerdas",
+      "label": "Cuerda {note}",
+      "doneLabel": "Cuerda {note}, afinada",
+      "auto": "Auto",
+      "hint": "Toca la cuerda al aire. Detectamos la más cercana o elige una arriba."
+    },
+    "custom": {
+      "section": "Afinación personalizada",
+      "help": "Escribe las notas de tu afinación de grave a agudo, por ejemplo D2 A2 D3 G3 B3 E4 o Re2 La2 Re3. Puedes usarla ya o guardarla para el instrumento elegido.",
+      "notes": "Notas",
+      "notesInvalid": "Escribe de 1 a 12 notas válidas separadas por espacios, como D2 A2 D3.",
+      "name": "Nombre",
+      "nameInvalid": "Escribe un nombre de hasta 60 caracteres.",
+      "save": "Guardar afinación",
+      "needInstrument": "Para guardar una afinación primero elige un instrumento en el modo Instrumento.",
+      "duplicate": "Ya tienes una afinación con ese nombre para este instrumento.",
+      "saved": "Afinación «{name}» guardada.",
+      "delete": "Eliminar afinación",
+      "deleted": "Afinación eliminada."
+    },
+    "errors": {
+      "unauthenticated": "Tu sesión expiró. Vuelve a iniciar sesión.",
+      "forbidden": "No tienes permiso para hacer este cambio.",
+      "validation": "El valor no es válido.",
+      "nicknameTaken": "El valor no es válido.",
+      "generic": "No se pudo guardar. Inténtalo de nuevo."
     }
   }
 }
