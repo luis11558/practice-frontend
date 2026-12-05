@@ -94,6 +94,17 @@ Email templates: the default Supabase links go through `/auth/callback` (PKCE, s
 
 `/u/[nickname]` is public to the router but reads only `public_profile_card` (SQL decides visibility). Anonymous visitors are sent to `/login?next=...`; unknown, private and not-visible profiles all render the same 404 (`not-found.tsx`). Daily goal and the shared stats block are not part of this screen yet (Goals/Stats modules).
 
+## Practice: timer and session recording (T4.4, T4.5)
+
+`/practice` (`src/features/practice`) is one flow: **setup** (instrument = last used, else primary; free stopwatch or countdown with 15/30/45/60/120 min or custom, defaulting to `practice_preferences`) -> **timer** (big clock, pause/resume/finish, piece and goal, quick notes, links to metronome/tuner) -> **summary** (editable saved duration with the measured time shown apart and an "Adjusted" badge, mood, focus, private notes) -> `POST /v1/sessions` -> Home with a localized confirmation (`/?saved=<seconds>`).
+
+- **Accurate time**: the state is a list of `{start, end}` timestamps (`src/lib/practice/session.ts`, pure functions); elapsed time is recomputed from them on every render, never accumulated by ticks, so tab throttling, app switches and screen lock cannot drift it. The 250 ms interval only re-renders.
+- **Survives reloads**: the active practice is persisted in `localStorage` (`practice.active-session.v1`, zod-validated; corrupt data is ignored) on every transition, every 10 s, and on `visibilitychange`/`pagehide`. Other tabs follow through the `storage` event. `ActiveSessionBanner` (app shell) offers "Continue" on any other screen. `beforeunload` is guarded while the clock runs; the screen Wake Lock is requested only while running and when `keep_screen_awake` is on.
+- **Countdown** never finishes by itself: at zero it alerts once (sound, vibration, a local notification only if permission was already granted), turns into "Goal reached" and counts the extra time. If the goal was reached while the screen was locked it says "You reached your goal at HH:MM" instead of beeping late.
+- **Accessibility**: the clock is `role="timer" aria-live="off"`; a separate polite status speaks only on start/pause/resume/goal and every 5 minutes. 44 px targets, native selects and radio groups, `prefers-reduced-motion` respected (no transitions on the timer).
+- **Saving**: `client_id` is created when the practice starts, so a retry after a network failure is idempotent. On failure the practice stays on the device with a localized message. The save goes through the FastAPI API (doc 03), not straight to Supabase.
+- Not here yet: sessions list / detail / edit / delete UI and manual entry ("I forgot to start the app" beyond editing the duration), the offline outbox (`/v1/sessions/sync`, T4.12), streak recalculation (T4.8), Home/Stats.
+
 ## Status
 
 Phase 3 foundation plus auth (T4.1b). Section pages are honest "coming soon" states; the onboarding wizard (T4.1c) is in `src/features/onboarding`; the wizard still offers only catalog instruments (custom ones are created from the profile). Not installed yet on purpose: PWA/Serwist, Dexie, Recharts, TanStack persister, react-hook-form, Zustand.

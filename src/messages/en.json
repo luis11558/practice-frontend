@@ -345,5 +345,123 @@
       "description": "It does not exist, it is private, or you are not allowed to see it. If you know this person, ask them to add you as a friend or to change their privacy.",
       "home": "Go to home"
     }
+  },
+  "practice": {
+    "close": "Close",
+    "minimize": "Minimize practice (keeps running)",
+    "loading": "Loading your practice…",
+    "setup": {
+      "heading": "New practice",
+      "instrument": "Instrument",
+      "noInstruments": "You don't have any instruments yet. Add one in your profile to record your practice.",
+      "goToProfile": "Go to profile",
+      "mode": "Mode",
+      "modeFree": "Free stopwatch",
+      "modeCountdown": "Countdown",
+      "target": "Target duration",
+      "presetMinutes": "{minutes} min",
+      "presetHours": "{hours, plural, one {# hour} other {# hours}}",
+      "custom": "Custom",
+      "customLabel": "Minutes",
+      "customHint": "Between 1 and 720 minutes.",
+      "piece": "Piece or exercise",
+      "goal": "Today's goal",
+      "start": "Start practice"
+    },
+    "timer": {
+      "region": "Timer",
+      "elapsed": "Elapsed",
+      "remaining": "Remaining",
+      "ofTarget": "{elapsed} of {target}",
+      "paused": "Paused",
+      "goalReached": "Goal reached",
+      "goalReachedAt": "You reached your goal at {time}",
+      "overtime": "Extra time +{time}",
+      "pause": "Pause",
+      "resume": "Resume",
+      "finish": "Finish",
+      "savedOnDevice": "Saved on this device · {time}",
+      "clockJump": "Your device clock changed, so we paused the practice to avoid recording a wrong time.",
+      "longRunTitle": "Still practicing?",
+      "longRunBody": "You have been running for more than 6 hours. Confirm so a slip doesn't inflate your statistics.",
+      "longRunYes": "Yes, still going",
+      "tools": "Tools",
+      "metronome": "Metronome",
+      "openMetronome": "Open metronome",
+      "tuner": "Tuner",
+      "openTuner": "Open tuner",
+      "quickNotes": "Quick notes",
+      "wakeLockOn": "The screen stays on while you practice."
+    },
+    "announce": {
+      "started": "Practice started",
+      "resumed": "Practice resumed",
+      "paused": "Practice paused",
+      "goalReached": "Goal reached. The time keeps running.",
+      "minutes": "{minutes} minutes of practice"
+    },
+    "summary": {
+      "title": "Great session!",
+      "titleWithPiece": "Great session! {piece}",
+      "back": "Back to practice",
+      "duration": "Duration to save",
+      "measured": "The timer measured {time}",
+      "adjusted": "Adjusted",
+      "adjustable": "Adjust it if you forgot to start the timer.",
+      "minutes": "Minutes",
+      "plus5": "Add 5 minutes",
+      "minus5": "Subtract 5 minutes",
+      "reset": "Use measured time",
+      "shortSession": "Under 1 minute doesn't count as a practice day for your streak.",
+      "start": "Start",
+      "goal": "Goal",
+      "goalMet": "{minutes} min · met",
+      "goalNotMet": "{minutes} min · not met",
+      "goalNone": "No goal",
+      "mood": "How did you feel?",
+      "focus": "Focus",
+      "clear": "Clear",
+      "notes": "Notes",
+      "notesHint": "Only you can see them.",
+      "discard": "Discard session",
+      "discardConfirm": "Discard this practice? It won't be saved and the measured time will be lost.",
+      "discardYes": "Yes, discard",
+      "discardNo": "Cancel",
+      "save": "Save practice",
+      "saving": "Saving…"
+    },
+    "moods": {
+      "excellent": "Excellent",
+      "motivated": "Motivated",
+      "calm": "Calm",
+      "normal": "Normal",
+      "frustrated": "Frustrated",
+      "tired": "Tired"
+    },
+    "focusLevels": {
+      "1": "Very low",
+      "2": "Low",
+      "3": "Normal",
+      "4": "Good",
+      "5": "Excellent"
+    },
+    "errors": {
+      "network": "Can't reach the server. Your practice is still saved on this device; try again when the connection is back.",
+      "unauthorized": "Your session expired. Sign in again; your practice is still saved on this device.",
+      "future": "A practice can't end in the future. Check your device's clock.",
+      "instrument": "That instrument is no longer available. Go back to the practice and pick another one.",
+      "invalid": "Some practice data isn't valid. Check the duration and the notes.",
+      "generic": "The practice couldn't be saved. Try again; it is still saved on this device."
+    },
+    "banner": {
+      "inProgress": "You have a practice in progress",
+      "paused": "You have a paused practice",
+      "continue": "Continue"
+    },
+    "saved": {
+      "title": "Practice saved",
+      "body": "{duration} of practice recorded.",
+      "dismiss": "Dismiss notice"
+    }
   }
 }
