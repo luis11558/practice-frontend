@@ -27,6 +27,16 @@ describe('isPublicPath', () => {
   ])('%s requires a session', (path) => expect(isPublicPath(path)).toBe(false))
 })
 
+describe('sanitizeNext dot-segment bypass (verify T4.1b)', () => {
+  it.each(['/..//evil.com', '/.//evil.com', '/a/..//evil.com', '/%2e%2e//evil.com', '/x/../..//evil.com'])(
+    'never returns a protocol-relative path: %s',
+    (value) => {
+      expect(sanitizeNext(value).startsWith('//')).toBe(false)
+      expect(sanitizeNext(value)).toBe('/')
+    },
+  )
+})
+
 describe('sanitizeNext', () => {
   it('keeps same-origin paths', () => {
     expect(sanitizeNext('/stats?range=7d')).toBe('/stats?range=7d')

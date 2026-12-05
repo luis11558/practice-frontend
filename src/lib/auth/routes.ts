@@ -23,6 +23,9 @@ export function sanitizeNext(next: string | null | undefined): string {
   if (!next || !next.startsWith('/') || next.startsWith('//') || UNSAFE_CHARS.test(next)) return '/'
   const url = new URL(next, SAFE_ORIGIN)
   if (url.origin !== SAFE_ORIGIN) return '/'
+  // Dot-segment normalization can turn `/..//evil.com` into the path `//evil.com`, which a browser reads as a
+  // protocol-relative URL. Check the RESOLVED path, not only the input.
+  if (url.pathname.startsWith('//')) return '/'
   return `${url.pathname}${url.search}${url.hash}`
 }
 

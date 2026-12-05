@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import { NextIntlClientProvider } from 'next-intl'
+import { headers } from 'next/headers'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { AppProviders } from '@/components/providers/app-providers'
@@ -26,13 +27,15 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale()
+  // Per-request CSP nonce issued by `src/proxy.ts`.
+  const nonce = (await headers()).get('x-nonce') ?? undefined
 
   return (
     // suppressHydrationWarning: next-themes sets the `dark` class before hydration (no flash).
     <html lang={locale} suppressHydrationWarning className={cn(GeistSans.variable, GeistMono.variable)}>
       <body className="min-h-dvh antialiased">
         <NextIntlClientProvider>
-          <AppProviders>{children}</AppProviders>
+          <AppProviders nonce={nonce}>{children}</AppProviders>
         </NextIntlClientProvider>
       </body>
     </html>

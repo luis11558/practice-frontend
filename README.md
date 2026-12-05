@@ -25,14 +25,14 @@ docker compose up --build
 
 ### Environment variables
 
-| Variable                               | Where                 | Example (local)                               |
-| -------------------------------------- | --------------------- | --------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`             | browser + server      | `http://localhost:54321`                      |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser + server      | `sb_publishable_...` (from `supabase status`) |
-| `NEXT_PUBLIC_API_URL`                  | browser               | `http://localhost:8000`                       |
-| `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED`      | browser               | `false` (ADR-015; defaults to `false`)        |
-| `SUPABASE_INTERNAL_URL`                | server only, optional | `http://supabase_kong_practice:8000`          |
-| `API_INTERNAL_URL`                     | server only, optional | `http://backend:8000`                         |
+| Variable                               | Where                 | Example (local)                                  |
+| -------------------------------------- | --------------------- | ------------------------------------------------ |
+| `NEXT_PUBLIC_SUPABASE_URL`             | browser + server      | `http://localhost:54321`                         |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser + server      | `sb_publishable_...` (from `supabase status`)    |
+| `NEXT_PUBLIC_API_URL`                  | browser               | `http://localhost:8000`                          |
+| `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED`      | browser + server      | `false` (ADR-015; default off, no Google button) |
+| `SUPABASE_INTERNAL_URL`                | server only, optional | `http://supabase_kong_practice:8000`             |
+| `API_INTERNAL_URL`                     | server only, optional | `http://backend:8000`                            |
 
 Inside Docker the Next server reaches the other containers by their internal hostnames, while the browser uses `localhost`. That is why the Supabase session cookie has an explicit name (`sb-practice-auth-token`) in the browser client, the server client and `src/proxy.ts`. Never put a `service_role` or secret key in the frontend. Variables are validated with Zod in `src/lib/env.ts` (lazily, on first use, so `next build` only needs the variables, not a running Supabase).
 
@@ -54,7 +54,7 @@ Run them in the dev container (`docker compose exec frontend pnpm <script>`) or,
 
 ```
 src/
-├── app/            routes: (app) shell + sections, (auth) placeholders, globals.css (design tokens)
+├── app/            routes: (app) shell + sections, (auth) screens, globals.css (design tokens)
 ├── proxy.ts        session refresh (getClaims) + guards for (app) routes
 ├── components/     ui (shadcn), layout (shell, nav, FAB), brand, providers
 ├── features/       one domain per folder (empty until Phase 4)
@@ -64,8 +64,30 @@ src/
 └── config/         navigation
 ```
 
-Public routes (no session): `/login`, `/register`, `/forgot-password`, `/reset-password`, `/auth/*`, `/u/*`. Everything else requires a session and redirects to `/login?next=...`.
+## Auth (T4.1b)
+
+Email + password through Supabase Auth with Server Actions (`src/features/auth/actions.ts`); email confirmation is on, so registration ends on a "check your email" state. Google is behind `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED` (default `false`; ADR-015): with the flag off there is no Google button and `signInWithGoogle` refuses to run.
+
+| Route              | Public | What it does                                                                                        |
+| ------------------ | ------ | --------------------------------------------------------------------------------------------------- |
+| `/login`           | yes    | Email, password (show/hide), "keep me signed in", forgot link. Honours `?next=`                     |
+| `/register`        | yes    | Name, email, password with live checklist, terms. Ends on "check your email"                        |
+| `/forgot-password` | yes    | Sends the reset link; the answer is the same for known and unknown emails                           |
+| `/reset-password`  | yes\*  | New password (needs the session the recovery link creates; otherwise shows an "expired link" state) |
+| `/auth/confirm`    | yes    | `?token_hash=&type=&next=` → `verifyOtp`. Recovery always continues to `/reset-password`            |
+| `/auth/callback`   | yes    | PKCE `?code=` → `exchangeCodeForSession` (Google and the default Supabase email links)              |
+| logout             | no     | `logout` Server Action (sidebar and Profile → Account); local-scope sign-out, lands on `/login`     |
+
+All post-auth redirects go through `sanitizeNext` via `resolvePostAuthPath` (`src/lib/auth/post-auth.ts`), and `/onboarding` (T4.1c: 3-step wizard, standalone layout) which finishes through the `complete_onboarding` RPC; the `(app)` layout redirects users without `onboarding_completed_at` there (UX guard only: the column is user-writable, so it is not a security boundary), and `/onboarding` redirects completed users to `/`. `isPublicPath` (`src/lib/auth/routes.ts`) lists `/login`, `/register`, `/forgot-password`, `/reset-password`, `/auth/*`, `/u/*`; everything else requires a session and redirects to `/login?next=...`. The `(app)` layout verifies claims again (`getClaims`) instead of trusting the proxy alone.
+
+"Keep me signed in" is on by default (persistent cookies). Off sets a session-only marker cookie (`practice-session-mode`) and the auth cookies are then written without `maxAge`/`expires` (`src/lib/supabase/session-mode.ts`, applied in the server client and `proxy.ts`).
+
+Email templates: the default Supabase links go through `/auth/callback` (PKCE, same browser only). For links that also work from another device, set the Supabase templates to `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email` (signup) and `...&type=recovery` (reset). Redirect URLs must be allow-listed in Supabase (`/auth/callback`, `/auth/confirm`, `/reset-password`).
+
+### Security headers
+
+`src/proxy.ts` issues a per-request nonce and sends `Content-Security-Policy` (built in `src/lib/security/headers.ts`: scripts `self` + nonce + `strict-dynamic`, no `unsafe-inline`; `unsafe-eval` only in development; `connect-src` limited to self, Supabase and the API; `frame-ancestors 'none'`). `next.config.ts` adds `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (microphone for self only) and, in production only, `Strict-Transport-Security`. `getSession()` is used only in `src/lib/api/server.ts` and `browser.ts`, where the raw access token is needed for the API's `Authorization` header; identity checks use `getClaims()`.
 
 ## Status
 
-Phase 3 foundation. Section pages are honest "coming soon" states; login/register are placeholders (task T4.1). Not installed yet on purpose: PWA/Serwist, Dexie, Recharts, TanStack persister, react-hook-form, Zustand.
+Phase 3 foundation plus auth (T4.1b). Section pages are honest "coming soon" states; the onboarding wizard (T4.1c) is in `src/features/onboarding`; custom instruments are not offered in the wizard yet. Not installed yet on purpose: PWA/Serwist, Dexie, Recharts, TanStack persister, react-hook-form, Zustand.
