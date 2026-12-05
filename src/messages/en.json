@@ -20,9 +20,8 @@
   },
   "pages": {
     "home": {
-      "title": "Your logbook",
-      "description": "This is where you'll see your last five days, your streak and your recent activity.",
-      "hint": "No practice sessions yet. Once you can log them, they will show up here."
+      "title": "Home",
+      "description": "Your last five days, your streak and your recent activity."
     },
     "stats": {
       "title": "Statistics",
@@ -462,6 +461,86 @@
       "title": "Practice saved",
       "body": "{duration} of practice recorded.",
       "dismiss": "Dismiss notice"
+    }
+  },
+  "home": {
+    "heading": "Your practice log",
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "named": "{greeting}, {name}"
+    },
+    "cta": "Start practicing",
+    "today": {
+      "title": "Today's progress",
+      "sessions": "{count, plural, one {# session} other {# sessions}}",
+      "none": "You haven't practiced yet today.",
+      "goal": "Today's goal: {goal}",
+      "goalReached": "Goal reached!",
+      "noGoalHint": "One minute makes the day count for your streak.",
+      "counted": "Today already counts for your streak.",
+      "progressLabel": "Today's progress",
+      "week": "This week"
+    },
+    "streak": {
+      "title": "Streak",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "current": "Current streak",
+      "record": "Record: {days}",
+      "progressLabel": "Current streak compared with your record",
+      "progressText": "{current} of {record} days of your record",
+      "copy": {
+        "none": "Start your streak: practice 1 minute today.",
+        "done": "You're in for today. Practice tomorrow to keep going.",
+        "atRisk": "Practice today to keep your streak alive.",
+        "broken": "Your streak reset. You can start a new one today."
+      }
+    },
+    "strip": {
+      "title": "Last 5 days",
+      "today": "Today",
+      "noPractice": "No practice",
+      "sessions": "{count, plural, one {# session} other {# sessions}}",
+      "dayLabel": "{date}: {sessions}, {time}",
+      "detailTitle": "{date} · {sessions} · {time}",
+      "belowMinute": "Under 1 minute in total: this day doesn't count for your streak.",
+      "emptyDay": "No practice logged this day.",
+      "moreSessions": "+{count}",
+      "hint": "Select a day to see its sessions."
+    },
+    "heatmap": {
+      "title": "Last 12 weeks",
+      "summary": "{days, plural, =0 {No practice days in the last 12 weeks} one {# practice day in the last 12 weeks} other {# practice days in the last 12 weeks}}",
+      "tableDate": "Date",
+      "tableSessions": "Sessions",
+      "tableTime": "Time",
+      "less": "Less",
+      "more": "More",
+      "cell": "{date}: {time}",
+      "cellNone": "{date}: no practice"
+    },
+    "recent": {
+      "title": "Recent activity",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "adjusted": "Adjusted",
+      "focus": "Focus {level}: {label}",
+      "untitled": "Free practice"
+    },
+    "empty": {
+      "title": "You haven't practiced yet",
+      "body": "Once you finish your first practice, your last days, your streak and your recent activity will show up here.",
+      "hint": "One minute a day is enough to start a streak."
+    },
+    "loading": "Loading your practice log…",
+    "error": {
+      "title": "We couldn't load your practice log",
+      "network": "There's no connection to the server. Check your connection and try again.",
+      "unauthorized": "Your session expired. Sign in again.",
+      "generic": "Something went wrong loading your data. Try again.",
+      "retry": "Try again",
+      "login": "Sign in"
     }
   }
 }

@@ -4,6 +4,10 @@ PRACTICE web app (PWA): Next.js 16 (App Router) + React 19 + TypeScript 6 + Tail
 
 Architecture and decisions live in `docs/` (versioned in `practice-backend`, see ADR-013). Stack versions are pinned in `package.json` and `pnpm-lock.yaml` (doc `02-stack.md`).
 
+## Home (T4.6) and streaks (T4.8)
+
+`/` renders `src/features/home` from one call, `GET /v1/dashboard` (TanStack Query, `staleTime: 0` and refetch on mount so a practice just saved is included; payload validated with zod, a malformed one shows the error state): greeting (hour in the profile timezone), today's progress (vs the daily goal when there is one, else the 1-minute rule), streak (current/record, status copy, progress bar) with the 12-week mini heatmap, the last-5-days strip with the day's sessions inline (`aria-expanded`/`aria-controls`), recent sessions, the primary CTA `Empezar a practicar` -> `/practice`, an honest empty state for a new user, skeletons and an error state with retry. Real data only: there is no demo data in the app (demo seeds belong to local/staging SQL, never to this screen). The heatmap grid is decorative; assistive technology gets a table with the active days. Pure rules (formatting, greeting, streak copy/progress, day selection) are in `src/lib/home` with tests. The `?saved=` notice from T4.4 is kept above the screen.
+
 ## Run it with the backend (Docker, recommended)
 
 Nothing needs to be installed on the host except Docker and the Supabase CLI.
@@ -103,7 +107,7 @@ Email templates: the default Supabase links go through `/auth/callback` (PKCE, s
 - **Countdown** never finishes by itself: at zero it alerts once (sound, vibration, a local notification only if permission was already granted), turns into "Goal reached" and counts the extra time. If the goal was reached while the screen was locked it says "You reached your goal at HH:MM" instead of beeping late.
 - **Accessibility**: the clock is `role="timer" aria-live="off"`; a separate polite status speaks only on start/pause/resume/goal and every 5 minutes. 44 px targets, native selects and radio groups, `prefers-reduced-motion` respected (no transitions on the timer).
 - **Saving**: `client_id` is created when the practice starts, so a retry after a network failure is idempotent. On failure the practice stays on the device with a localized message. The save goes through the FastAPI API (doc 03), not straight to Supabase.
-- Not here yet: sessions list / detail / edit / delete UI and manual entry ("I forgot to start the app" beyond editing the duration), the offline outbox (`/v1/sessions/sync`, T4.12), streak recalculation (T4.8), Home/Stats.
+- Not here yet: sessions list / detail / edit / delete UI and manual entry ("I forgot to start the app" beyond editing the duration), the offline outbox (`/v1/sessions/sync`, T4.12), Stats.
 
 ## Status
 

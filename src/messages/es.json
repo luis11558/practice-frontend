@@ -20,9 +20,8 @@
   },
   "pages": {
     "home": {
-      "title": "Tu bitácora",
-      "description": "Aquí verás tus últimos cinco días, tu racha y tu actividad reciente.",
-      "hint": "Todavía no hay prácticas registradas. Cuando puedas registrarlas, aparecerán aquí."
+      "title": "Inicio",
+      "description": "Tus últimos cinco días, tu racha y tu actividad reciente."
     },
     "stats": {
       "title": "Estadísticas",
@@ -462,6 +461,86 @@
       "title": "Práctica guardada",
       "body": "Se registraron {duration} de práctica.",
       "dismiss": "Cerrar aviso"
+    }
+  },
+  "home": {
+    "heading": "Tu bitácora",
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches",
+      "named": "{greeting}, {name}"
+    },
+    "cta": "Empezar a practicar",
+    "today": {
+      "title": "Progreso de hoy",
+      "sessions": "{count, plural, one {# sesión} other {# sesiones}}",
+      "none": "Todavía no practicas hoy.",
+      "goal": "Meta de hoy: {goal}",
+      "goalReached": "¡Meta cumplida!",
+      "noGoalHint": "Con 1 minuto el día cuenta para tu racha.",
+      "counted": "Hoy ya cuenta para tu racha.",
+      "progressLabel": "Progreso de hoy",
+      "week": "Esta semana"
+    },
+    "streak": {
+      "title": "Racha",
+      "days": "{count, plural, one {# día} other {# días}}",
+      "current": "Racha actual",
+      "record": "Récord: {days}",
+      "progressLabel": "Racha actual frente a tu récord",
+      "progressText": "{current} de {record} días de tu récord",
+      "copy": {
+        "none": "Empieza tu racha: practica 1 minuto hoy.",
+        "done": "Hoy ya sumaste. Practica mañana para seguir.",
+        "atRisk": "Practica hoy para mantener tu racha.",
+        "broken": "Tu racha se reinició. Hoy puedes empezar otra."
+      }
+    },
+    "strip": {
+      "title": "Últimos 5 días",
+      "today": "Hoy",
+      "noPractice": "Sin práctica",
+      "sessions": "{count, plural, one {# sesión} other {# sesiones}}",
+      "dayLabel": "{date}: {sessions}, {time}",
+      "detailTitle": "{date} · {sessions} · {time}",
+      "belowMinute": "Menos de 1 minuto en total: este día no cuenta para la racha.",
+      "emptyDay": "No registraste prácticas este día.",
+      "moreSessions": "+{count}",
+      "hint": "Selecciona un día para ver sus sesiones."
+    },
+    "heatmap": {
+      "title": "Últimas 12 semanas",
+      "summary": "{days, plural, =0 {Sin días de práctica en las últimas 12 semanas} one {# día de práctica en las últimas 12 semanas} other {# días de práctica en las últimas 12 semanas}}",
+      "tableDate": "Fecha",
+      "tableSessions": "Sesiones",
+      "tableTime": "Tiempo",
+      "less": "Menos",
+      "more": "Más",
+      "cell": "{date}: {time}",
+      "cellNone": "{date}: sin práctica"
+    },
+    "recent": {
+      "title": "Actividad reciente",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "adjusted": "Ajustada",
+      "focus": "Focus {level}: {label}",
+      "untitled": "Práctica libre"
+    },
+    "empty": {
+      "title": "Aún no has practicado",
+      "body": "Cuando termines tu primera práctica verás aquí tus últimos días, tu racha y tu actividad reciente.",
+      "hint": "Con 1 minuto al día ya empiezas una racha."
+    },
+    "loading": "Cargando tu bitácora…",
+    "error": {
+      "title": "No pudimos cargar tu bitácora",
+      "network": "No hay conexión con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+      "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
+      "generic": "Algo salió mal al cargar tus datos. Inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "login": "Iniciar sesión"
     }
   }
 }

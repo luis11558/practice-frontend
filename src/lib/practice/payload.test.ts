@@ -59,3 +59,10 @@ describe('adjustSavedSeconds', () => {
     expect(adjustSavedSeconds(MAX_SAVED_SECONDS - 60, 5)).toBe(MAX_SAVED_SECONDS)
   })
 })
+
+describe('API limits (verify T4.4/T4.5)', () => {
+  it('never sends measured_seconds above the API limit (172800) after a multi-day run', () => {
+    const s = finish(startSession({ ...ids, mode: 'stopwatch' }, T0), T0 + 3 * 86_400_000)
+    expect(buildCreatePayload(s, 'UTC').measured_seconds).toBeLessThanOrEqual(172_800)
+  })
+})
