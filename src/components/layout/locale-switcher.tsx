@@ -9,7 +9,8 @@ import { cn } from '@/lib/utils'
 
 const LOCALE_LABELS: Record<Locale, string> = { es: 'Español', en: 'English' }
 
-export function LocaleSwitcher() {
+/** `onChange` runs before the switch (e.g. to persist `user_settings.locale`); it must handle its own errors. */
+export function LocaleSwitcher({ onChange }: { onChange?: (locale: Locale) => void | Promise<void> }) {
   const t = useTranslations('preferences')
   const current = useLocale()
   const router = useRouter()
@@ -18,6 +19,7 @@ export function LocaleSwitcher() {
   function choose(locale: Locale) {
     if (locale === current) return
     startTransition(async () => {
+      await onChange?.(locale)
       await setLocale(locale)
       router.refresh()
     })

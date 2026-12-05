@@ -5,7 +5,8 @@ import type { OnboardingData, Visibility } from '@/lib/onboarding/rules'
 
 const OPTIONS: Visibility[] = ['public', 'friends', 'private']
 
-function RadioGroup({
+/** Visibility radios shared with the profile privacy section; option labels come from `onboarding.privacy`. */
+export function RadioGroup({
   legend,
   name,
   value,

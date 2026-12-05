@@ -57,7 +57,7 @@ src/
 ├── app/            routes: (app) shell + sections, (auth) screens, globals.css (design tokens)
 ├── proxy.ts        session refresh (getClaims) + guards for (app) routes
 ├── components/     ui (shadcn), layout (shell, nav, FAB), brand, providers
-├── features/       one domain per folder (empty until Phase 4)
+├── features/       one domain per folder: auth, onboarding, instruments (shared picker), profile
 ├── lib/            supabase/, api/, query/, auth/, env.ts
 ├── i18n/           next-intl request config, locale resolution (cookie -> Accept-Language -> es)
 ├── messages/       es.json, en.json
@@ -88,6 +88,12 @@ Email templates: the default Supabase links go through `/auth/callback` (PKCE, s
 
 `src/proxy.ts` issues a per-request nonce and sends `Content-Security-Policy` (built in `src/lib/security/headers.ts`: scripts `self` + nonce + `strict-dynamic`, no `unsafe-inline`; `unsafe-eval` only in development; `connect-src` limited to self, Supabase and the API; `frame-ancestors 'none'`). `next.config.ts` adds `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (microphone for self only) and, in production only, `Strict-Transport-Security`. `getSession()` is used only in `src/lib/api/server.ts` and `browser.ts`, where the raw access token is needed for the API's `Authorization` header; identity checks use `getClaims()`.
 
+## Profile and instruments (T4.2, T4.3)
+
+`/profile` (`src/app/(app)/profile/page.tsx`) reads the own profile, settings, preferences and instruments under RLS (`src/features/profile/data.ts`) and renders: public data (photo, name, nickname with `is_nickname_available`, bio ≤ 280, optional country; the registration date is read-only), the instrument picker (reuses `InstrumentPicker` and the selection rules of `lib/onboarding/rules`; saves through the `set_instruments` RPC; custom instruments are inserted as own rows with `sort_order` 1000), and preferences that save on change (language -> `user_settings.locale` + `NEXT_LOCALE` cookie, theme, note names and A4 -> `practice_preferences`, profile/stats visibility, searchable). Photos go straight to the `avatars` bucket (`<uid>/avatar-<timestamp>.<ext>`, JPG/PNG/WebP up to 2 MB, validated in the browser and by Storage); pure rules live in `src/lib/profile/rules.ts`.
+
+`/u/[nickname]` is public to the router but reads only `public_profile_card` (SQL decides visibility). Anonymous visitors are sent to `/login?next=...`; unknown, private and not-visible profiles all render the same 404 (`not-found.tsx`). Daily goal and the shared stats block are not part of this screen yet (Goals/Stats modules).
+
 ## Status
 
-Phase 3 foundation plus auth (T4.1b). Section pages are honest "coming soon" states; the onboarding wizard (T4.1c) is in `src/features/onboarding`; custom instruments are not offered in the wizard yet. Not installed yet on purpose: PWA/Serwist, Dexie, Recharts, TanStack persister, react-hook-form, Zustand.
+Phase 3 foundation plus auth (T4.1b). Section pages are honest "coming soon" states; the onboarding wizard (T4.1c) is in `src/features/onboarding`; the wizard still offers only catalog instruments (custom ones are created from the profile). Not installed yet on purpose: PWA/Serwist, Dexie, Recharts, TanStack persister, react-hook-form, Zustand.
