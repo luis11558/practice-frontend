@@ -25,8 +25,7 @@
     },
     "stats": {
       "title": "Estadísticas",
-      "description": "Aquí verás tu tiempo de práctica, tu mapa de actividad del año y cómo evolucionan tu enfoque y tu ánimo.",
-      "hint": "Las estadísticas se calculan a partir de tus sesiones. Aún no hay sesiones."
+      "description": "Tu tiempo de práctica, tu mapa de actividad del año y cómo evolucionan tu focus y tu ánimo."
     },
     "friends": {
       "title": "Amigos",
@@ -343,6 +342,18 @@
       "title": "Este perfil no está disponible",
       "description": "No existe, es privado o no tienes permiso para verlo. Si conoces a esta persona, pídele que cambie su privacidad o que te agregue a sus amigos.",
       "home": "Ir al inicio"
+    },
+    "stats": {
+      "title": "Estadísticas",
+      "total": "Tiempo total",
+      "sessions": "Sesiones",
+      "last30": "Últimos 30 días",
+      "streak": "Racha actual",
+      "record": "Mejor racha",
+      "days": "{count, plural, one {# día} other {# días}}",
+      "last30Sessions": "{count, plural, one {# sesión} other {# sesiones}}",
+      "note": "Solo se comparten totales y rachas: nunca tus notas, tu ánimo ni tu focus.",
+      "unavailable": "Las estadísticas de esta persona no están disponibles."
     }
   },
   "practice": {
@@ -541,6 +552,138 @@
       "generic": "Algo salió mal al cargar tus datos. Inténtalo de nuevo.",
       "retry": "Reintentar",
       "login": "Iniciar sesión"
+    }
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "asOf": "Datos al {date} · zona horaria {timezone}",
+    "range": "Del {start} al {end}",
+    "loading": "Cargando tus estadísticas…",
+    "period": {
+      "label": "Período",
+      "7d": "7 días",
+      "30d": "30 días",
+      "90d": "90 días",
+      "6m": "6 meses",
+      "1y": "1 año",
+      "all": "Todo",
+      "custom": "Personalizado",
+      "from": "Desde",
+      "to": "Hasta",
+      "apply": "Aplicar",
+      "errors": {
+        "incomplete": "Elige la fecha de inicio y la de fin.",
+        "order": "La fecha de inicio no puede ser posterior a la de fin.",
+        "future": "La fecha de fin no puede ser futura.",
+        "tooLong": "El rango no puede superar los 10 años."
+      }
+    },
+    "instrument": {
+      "label": "Instrumento",
+      "all": "Todos"
+    },
+    "kpi": {
+      "hours": "Horas totales",
+      "sessions": "Sesiones",
+      "avg": "Duración media",
+      "streak": "Racha actual",
+      "best": "Mejor racha",
+      "vsPrevious": "{delta} frente al período anterior",
+      "noBase": "Sin período anterior con qué comparar",
+      "allTime": "Todo el historial",
+      "perSession": "por sesión",
+      "bestEnd": "Terminó el {date}",
+      "noRecord": "Aún sin racha"
+    },
+    "heatmap": {
+      "title": "Mapa de actividad · último año",
+      "less": "Menos",
+      "more": "Más",
+      "groupLabel": "Días de práctica del último año",
+      "hint": "Selecciona un día para ver su fecha, sus sesiones y el tiempo practicado.",
+      "empty": "Aún no hay días de práctica en el último año.",
+      "sessions": "{count, plural, one {# sesión} other {# sesiones}}",
+      "cell": "{date}: {sessions}, {time}",
+      "none": "{date}: sin práctica",
+      "showTable": "Ver como tabla",
+      "showMap": "Ver mapa",
+      "summary": "{days, plural, =0 {Sin días de práctica en el último año} one {# día de práctica en el último año} other {# días de práctica en el último año}}",
+      "tableDate": "Fecha",
+      "tableSessions": "Sesiones",
+      "tableTime": "Tiempo"
+    },
+    "time": {
+      "title": "Tiempo practicado",
+      "chartLabel": "Tiempo practicado por período; usa las flechas para recorrerlo",
+      "hint": "Selecciona una barra para ver el detalle.",
+      "empty": "No hay prácticas en este período.",
+      "sessions": "{count, plural, one {# sesión} other {# sesiones}}",
+      "week": "Semana del {date}",
+      "point": "{label}: {time} · {sessions}",
+      "average": "Promedio {time} al día",
+      "best": "Mejor día: {date} ({time})",
+      "vsPrevious": "{delta} frente al período anterior",
+      "showTable": "Ver como tabla",
+      "showChart": "Ver gráfico",
+      "tableDate": "Período",
+      "tableSessions": "Sesiones",
+      "tableTime": "Tiempo"
+    },
+    "compare": {
+      "title": "Comparaciones",
+      "week": "Esta semana",
+      "weekPrevious": "Semana anterior",
+      "month": "Este mes",
+      "monthPrevious": "Mes anterior",
+      "delta": "{delta} frente a los mismos días",
+      "noBase": "Sin práctica en el período anterior para comparar.",
+      "full": "Completo: {time}",
+      "note": "Se comparan los mismos días transcurridos de cada período, para que una semana a medias no parezca una caída."
+    },
+    "instruments": {
+      "title": "Sesiones por instrumento",
+      "empty": "Sin sesiones en este período.",
+      "sessions": "{count, plural, one {# sesión} other {# sesiones}}",
+      "row": "{time} · {sessions}"
+    },
+    "focus": {
+      "title": "Focus",
+      "average": "Promedio",
+      "empty": "Aún no registraste focus en este período.",
+      "distribution": "Distribución de niveles",
+      "trend": "Evolución",
+      "trendNeedsMore": "La evolución aparece cuando hay focus en al menos dos momentos del período.",
+      "trendLabel": "Evolución del focus promedio: de {from} a {to}",
+      "trendPoint": "{label}: {value}",
+      "tableDate": "Período",
+      "tableAverage": "Promedio"
+    },
+    "mood": {
+      "title": "Mood",
+      "predominant": "Predomina: {mood}",
+      "empty": "Aún no registraste tu estado de ánimo en este período.",
+      "distribution": "Distribución",
+      "evolution": "Evolución",
+      "evolutionNeedsMore": "La evolución aparece cuando hay mood en al menos dos momentos del período.",
+      "relation": "Mood y duración de la práctica",
+      "relationRow": "Con mood {mood} practicas en promedio {time}.",
+      "relationNeedsMore": "Esta relación aparece con al menos {min} sesiones con mood. Llevas {count}.",
+      "tableDate": "Período"
+    },
+    "empty": {
+      "title": "Aún no hay estadísticas",
+      "body": "Cuando termines tu primera práctica verás aquí tu tiempo, tu mapa de actividad y cómo evolucionan tu focus y tu ánimo.",
+      "cta": "Empezar a practicar"
+    },
+    "error": {
+      "title": "No pudimos cargar tus estadísticas",
+      "network": "No hay conexión con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+      "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
+      "range": "Ese rango de fechas no es válido. Elige otro período.",
+      "generic": "Algo salió mal al cargar tus datos. Inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "login": "Iniciar sesión",
+      "reset": "Restablecer filtros"
     }
   }
 }

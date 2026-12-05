@@ -4,6 +4,7 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server'
 import { PublicProfileCard } from '@/features/profile/components/public-profile-card'
 import { buildLoginRedirect } from '@/lib/auth/routes'
 import { getPublicEnv } from '@/lib/env'
+import { parsePublicStats } from '@/lib/stats/public'
 import { avatarPublicUrl, parsePublicCard, resolvePublicNickname } from '@/lib/profile/rules'
 import { createClient } from '@/lib/supabase/server'
 
@@ -31,6 +32,10 @@ export default async function PublicProfilePage({ params }: Props) {
   const card = error ? null : parsePublicCard(data)
   if (!card) notFound()
 
+  // Shared stats: the SQL function applies profile + stats visibility; any failure reads as "not available".
+  const { data: statsRows, error: statsError } = await supabase.rpc('public_profile_stats', { p_nickname: nickname })
+  const stats = statsError ? null : parsePublicStats(statsRows)
+
   const [format, locale] = await Promise.all([getFormatter(), getLocale()])
   const country = card.countryCode ? new Intl.DisplayNames([locale], { type: 'region' }).of(card.countryCode) : null
   return (
@@ -39,6 +44,7 @@ export default async function PublicProfilePage({ params }: Props) {
       avatarUrl={avatarPublicUrl(getPublicEnv().NEXT_PUBLIC_SUPABASE_URL, card.avatarPath)}
       country={country ?? null}
       memberSince={format.dateTime(new Date(card.createdAt), { dateStyle: 'long', timeZone: 'UTC' })}
+      stats={stats}
     />
   )
 }
