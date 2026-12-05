@@ -1,5 +1,6 @@
 /** Routes reachable without a session. Everything else is an `(app)` route and requires one. */
-const PUBLIC_EXACT = ['/login', '/register', '/forgot-password', '/reset-password']
+/** `/~offline` is the static shell the service worker serves when a navigation fails: no private data, same for everyone. */
+const PUBLIC_EXACT = ['/login', '/register', '/forgot-password', '/reset-password', '/~offline']
 const PUBLIC_PREFIXES = ['/auth', '/u']
 
 function matchesPrefix(pathname: string, prefix: string): boolean {

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { DataFreshness, OfflineUnavailable } from '@/features/offline/components/data-freshness'
 import { longDayLabel } from '@/lib/home/rules'
 import { DEFAULT_PERIOD, type StatsFilters } from '@/lib/stats/rules'
 import { useStats } from '../hooks'
@@ -29,6 +30,9 @@ export function StatsScreen() {
   const query = useStats(filters)
   const data = query.data
   const stale = query.isPlaceholderData
+  const paused = query.fetchStatus === 'paused'
+  // Offline and nothing saved for this period/filter (only a placeholder from the previous numbers, or nothing).
+  const unavailable = paused && (query.isPending || query.isPlaceholderData)
   const options = data?.instruments ?? []
   const isDefault = filters.period === DEFAULT_PERIOD && filters.instrumentId === null
   const reset = () => setFilters({ period: DEFAULT_PERIOD, from: null, to: null, instrumentId: null })
@@ -53,7 +57,9 @@ export function StatsScreen() {
           {...(isDefault ? {} : { onReset: reset })}
         />
       ) : null}
-      {query.isPending ? <StatsSkeleton /> : null}
+      {unavailable ? <OfflineUnavailable body={t('offlineNoData')} /> : null}
+      {!unavailable && data ? <DataFreshness updatedAt={query.dataUpdatedAt} stale={paused || query.isError} /> : null}
+      {query.isPending && !paused ? <StatsSkeleton /> : null}
       {data && !data.hasSessions ? <StatsEmpty /> : null}
       {data?.hasSessions ? (
         <div

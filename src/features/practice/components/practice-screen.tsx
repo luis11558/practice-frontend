@@ -2,8 +2,10 @@
 
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useOffline } from '@/features/offline/context'
 import { createBrowserApiClient } from '@/lib/api/browser'
 import { ApiError } from '@/lib/api/errors'
+import { classifyRequestError } from '@/lib/offline/classify'
 import { newClientId } from '@/lib/practice/id'
 import { startSession } from '@/lib/practice/session'
 import type { PracticeData } from '../data'
@@ -23,6 +25,7 @@ export function PracticeScreen({
   const t = useTranslations('practice')
   const router = useRouter()
   const { session, commit } = useActiveSession()
+  const offline = useOffline()
 
   if (session === undefined) {
     return (
@@ -66,18 +69,36 @@ export function PracticeScreen({
         instrumentName={instrumentName}
         commit={commit}
         onSave={async (body): Promise<SaveOutcome> => {
+          const done = (pending: boolean): SaveOutcome => {
+            commit(null)
+            router.replace(`/?saved=${body.duration_seconds}${pending ? '&pending=1' : ''}`)
+            return { ok: true, durationSeconds: body.duration_seconds }
+          }
+          // No connection (or the server is unreachable): the practice goes to the on-device queue, which sends it
+          // later with the same client_id. If it cannot be stored either, the practice stays in the summary.
+          let storeFailed = false // the device refused the write once (quota, blocked storage): do not retry it per save
+          const queueLocally = async (): Promise<boolean> => {
+            if (!offline || storeFailed) return false
+            try {
+              await offline.controller.enqueue(body)
+              return true
+            } catch {
+              storeFailed = true
+              return false
+            }
+          }
+          if (typeof navigator !== 'undefined' && !navigator.onLine && (await queueLocally())) return done(true)
           try {
             // Idempotent by client_id: retrying after a lost response returns the stored session (200).
             await createBrowserApiClient().post('/v1/sessions', body)
           } catch (error) {
             // 409 = this client_id was already recorded (and later deleted): nothing left to save.
-            if (!(error instanceof ApiError && error.status === 409 && error.code === 'SESSION_DUPLICATE')) {
-              return { ok: false, error }
-            }
+            if (error instanceof ApiError && error.status === 409 && error.code === 'SESSION_DUPLICATE')
+              return done(false)
+            if (classifyRequestError(error).kind === 'retry' && (await queueLocally())) return done(true)
+            return { ok: false, error }
           }
-          commit(null)
-          router.replace(`/?saved=${body.duration_seconds}`)
-          return { ok: true, durationSeconds: body.duration_seconds }
+          return done(false)
         }}
       />
     )

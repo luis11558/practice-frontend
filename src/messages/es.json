@@ -557,7 +557,9 @@
     "saved": {
       "title": "Práctica guardada",
       "body": "Se registraron {duration} de práctica.",
-      "dismiss": "Cerrar aviso"
+      "dismiss": "Cerrar aviso",
+      "pendingTitle": "Guardada en el dispositivo",
+      "pendingBody": "Se guardaron {duration} de práctica. Se sincronizarán cuando haya conexión."
     }
   },
   "home": {
@@ -770,7 +772,8 @@
       "retry": "Reintentar",
       "login": "Iniciar sesión",
       "reset": "Restablecer filtros"
-    }
+    },
+    "offlineNoData": "Sin conexión no hay datos guardados para este período o filtro."
   },
   "metronome": {
     "eyebrow": "Herramientas",
@@ -980,6 +983,96 @@
       "validation": "El valor no es válido.",
       "nicknameTaken": "El valor no es válido.",
       "generic": "No se pudo guardar. Inténtalo de nuevo."
+    }
+  },
+  "offline": {
+    "chip": {
+      "synced": "Sincronizado",
+      "pending": "{count, plural, one {# práctica pendiente} other {# prácticas pendientes}}",
+      "offline": "Sin conexión",
+      "offlinePending": "Sin conexión · {count, plural, one {# pendiente} other {# pendientes}}",
+      "syncing": "{count, plural, one {Sincronizando # práctica…} other {Sincronizando # prácticas…}}",
+      "auth": "Inicia sesión para sincronizar",
+      "unavailable": "Sin almacenamiento local",
+      "attention": "{count, plural, one {# práctica necesita atención} other {# prácticas necesitan atención}}",
+      "retrying": "Error al sincronizar · reintentando"
+    },
+    "panel": {
+      "title": "Estado de sincronización",
+      "state": {
+        "unavailable": "Este navegador no permite guardar datos en el dispositivo. Tus prácticas solo se guardan con conexión.",
+        "offline": "Sin conexión. Lo que registres se guarda en este dispositivo y se envía cuando vuelva la conexión.",
+        "syncing": "Enviando tus prácticas al servidor…",
+        "auth": "Tu sesión expiró. Inicia sesión de nuevo: tus prácticas siguen guardadas en este dispositivo y se enviarán después.",
+        "error": "Algo impidió sincronizar. Se reintentará automáticamente, o puedes hacerlo ahora.",
+        "pending": "Hay prácticas guardadas en este dispositivo, pendientes de enviar.",
+        "synced": "Todo está sincronizado."
+      },
+      "lastSync": "Última sincronización: {date}",
+      "nextTry": "Próximo intento: {time}",
+      "itemCreate": "Práctica del {date} · {duration}",
+      "itemUpdate": "Cambio en una práctica",
+      "waiting": "Guardada en el dispositivo, pendiente de sincronizar",
+      "retry": "Reintentar",
+      "discard": "Descartar",
+      "reasons": {
+        "VALIDATION_ERROR": "El servidor no aceptó algún dato de esta práctica.",
+        "INSTRUMENT_NOT_ALLOWED": "El instrumento ya no está disponible en tu cuenta.",
+        "SESSION_IN_FUTURE": "La práctica figura en el futuro. Revisa la hora de tu dispositivo.",
+        "SESSION_INVALID": "Los datos de esta práctica no cumplen las reglas del servidor.",
+        "OTHER": "El servidor rechazó esta práctica."
+      },
+      "conflict": "Una sesión se editó en otro dispositivo, así que se mantuvo la versión del servidor y se descartó tu cambio local.",
+      "dismiss": "Entendido",
+      "syncNow": "Sincronizar ahora",
+      "offlineHint": "Sincronizar requiere conexión."
+    },
+    "update": {
+      "title": "Hay una versión nueva",
+      "body": "Actualiza para usar las últimas mejoras. La página se recargará.",
+      "finishFirst": "Termina tu práctica en curso antes de actualizar.",
+      "apply": "Actualizar",
+      "later": "Más tarde"
+    },
+    "install": {
+      "title": "Instala PRACTICE",
+      "body": "Ábrela como una app, con acceso directo y herramientas que funcionan sin conexión.",
+      "iosBody": "En iPhone y iPad se instala desde Safari:",
+      "iosStepShare": "Toca Compartir",
+      "iosStepAdd": "Elige «Agregar a inicio»",
+      "action": "Instalar",
+      "dismiss": "Ocultar por ahora"
+    },
+    "freshness": {
+      "dataFrom": "Datos de {date}. Se actualizarán cuando vuelva la conexión."
+    },
+    "unavailable": {
+      "title": "No disponible sin conexión",
+      "body": "Esta pantalla necesita conexión y todavía no hay datos guardados en este dispositivo. Vuelve a abrirla con conexión una vez."
+    },
+    "logout": {
+      "unsent": "{count, plural, one {Tienes # práctica sin sincronizar} other {Tienes # prácticas sin sincronizar}}. Si cierras sesión ahora se borrarán de este dispositivo.",
+      "cancel": "Cancelar",
+      "syncFirst": "Sincronizar primero",
+      "discardAndLogout": "Descartar y cerrar sesión"
+    },
+    "shell": {
+      "loading": "Cargando…",
+      "offlineBanner": "Sin conexión. Puedes usar el cronómetro, el metrónomo y el afinador, y ver tus últimos datos.",
+      "serverUnreachable": "No se pudo conectar con el servidor. Se muestran los datos guardados en este dispositivo.",
+      "retry": "Reintentar conexión",
+      "practiceNeedsData": "Abre Practicar con conexión una vez",
+      "practiceNeedsDataBody": "Para practicar sin conexión, la app necesita tus instrumentos. Se guardan en este dispositivo la primera vez que abres Practicar con conexión.",
+      "profileBody": "El perfil se edita con conexión. Aquí no se muestra nada más para proteger tus datos.",
+      "signInTitle": "Inicia sesión una vez con conexión",
+      "signInBody": "Para usar PRACTICE sin conexión, inicia sesión al menos una vez con conexión en este dispositivo.",
+      "links": {
+        "home": "Inicio",
+        "stats": "Estadísticas",
+        "practice": "Practicar",
+        "metronome": "Metrónomo",
+        "tuner": "Afinador"
+      }
     }
   }
 }

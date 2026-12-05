@@ -1,6 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
+import { DataFreshness, OfflineUnavailable } from '@/features/offline/components/data-freshness'
 import { greetingPeriod, hourInZone, longDayLabel } from '@/lib/home/rules'
 import { useDashboard } from '../hooks'
 import type { Dashboard } from '../schema'
@@ -38,8 +39,12 @@ export function HomeScreen() {
         <StartPracticeButton className="w-full sm:w-auto" />
       </header>
 
-      {query.isPending ? <HomeSkeleton /> : null}
-      {query.isError ? (
+      {data ? (
+        <DataFreshness updatedAt={query.dataUpdatedAt} stale={query.fetchStatus === 'paused' || query.isError} />
+      ) : null}
+      {query.isPending && query.fetchStatus === 'paused' ? <OfflineUnavailable /> : null}
+      {query.isPending && query.fetchStatus !== 'paused' ? <HomeSkeleton /> : null}
+      {query.isError && !data ? (
         <HomeError error={query.error} onRetry={() => void query.refetch()} retrying={query.isFetching} />
       ) : null}
       {data && !data.hasSessions ? (

@@ -557,7 +557,9 @@
     "saved": {
       "title": "Practice saved",
       "body": "{duration} of practice recorded.",
-      "dismiss": "Dismiss notice"
+      "dismiss": "Dismiss notice",
+      "pendingTitle": "Saved on the device",
+      "pendingBody": "{duration} of practice saved. It will sync when you are back online."
     }
   },
   "home": {
@@ -770,7 +772,8 @@
       "retry": "Retry",
       "login": "Sign in",
       "reset": "Reset filters"
-    }
+    },
+    "offlineNoData": "You are offline and there is no saved data for this period or filter."
   },
   "metronome": {
     "eyebrow": "Tools",
@@ -980,6 +983,96 @@
       "validation": "The value is not valid.",
       "nicknameTaken": "The value is not valid.",
       "generic": "It could not be saved. Try again."
+    }
+  },
+  "offline": {
+    "chip": {
+      "synced": "Synced",
+      "pending": "{count, plural, one {# practice pending} other {# practices pending}}",
+      "offline": "Offline",
+      "offlinePending": "Offline · {count, plural, one {# pending} other {# pending}}",
+      "syncing": "{count, plural, one {Syncing # practice…} other {Syncing # practices…}}",
+      "auth": "Sign in to sync",
+      "unavailable": "No local storage",
+      "attention": "{count, plural, one {# practice needs attention} other {# practices need attention}}",
+      "retrying": "Sync error · retrying"
+    },
+    "panel": {
+      "title": "Sync status",
+      "state": {
+        "unavailable": "This browser does not allow saving data on the device. Your practices are only saved while online.",
+        "offline": "You are offline. What you record is saved on this device and sent when the connection returns.",
+        "syncing": "Sending your practices to the server…",
+        "auth": "Your session expired. Sign in again: your practices are still on this device and will be sent afterwards.",
+        "error": "Something prevented syncing. It will retry automatically, or you can do it now.",
+        "pending": "Some practices are saved on this device and waiting to be sent.",
+        "synced": "Everything is synced."
+      },
+      "lastSync": "Last sync: {date}",
+      "nextTry": "Next attempt: {time}",
+      "itemCreate": "Practice of {date} · {duration}",
+      "itemUpdate": "Change to a practice",
+      "waiting": "Saved on the device, waiting to sync",
+      "retry": "Retry",
+      "discard": "Discard",
+      "reasons": {
+        "VALIDATION_ERROR": "The server did not accept some data in this practice.",
+        "INSTRUMENT_NOT_ALLOWED": "The instrument is no longer available in your account.",
+        "SESSION_IN_FUTURE": "The practice is dated in the future. Check your device clock.",
+        "SESSION_INVALID": "This practice's data breaks a server rule.",
+        "OTHER": "The server rejected this practice."
+      },
+      "conflict": "A session was edited on another device, so the server version was kept and your local change was discarded.",
+      "dismiss": "Got it",
+      "syncNow": "Sync now",
+      "offlineHint": "Syncing needs a connection."
+    },
+    "update": {
+      "title": "A new version is available",
+      "body": "Update to get the latest improvements. The page will reload.",
+      "finishFirst": "Finish your practice in progress before updating.",
+      "apply": "Update",
+      "later": "Later"
+    },
+    "install": {
+      "title": "Install PRACTICE",
+      "body": "Open it like an app, with a shortcut and tools that work offline.",
+      "iosBody": "On iPhone and iPad it is installed from Safari:",
+      "iosStepShare": "Tap Share",
+      "iosStepAdd": "Choose “Add to Home Screen”",
+      "action": "Install",
+      "dismiss": "Hide for now"
+    },
+    "freshness": {
+      "dataFrom": "Data from {date}. It will refresh when the connection returns."
+    },
+    "unavailable": {
+      "title": "Not available offline",
+      "body": "This screen needs a connection and there is no saved data on this device yet. Open it once while online."
+    },
+    "logout": {
+      "unsent": "{count, plural, one {You have # practice that is not synced} other {You have # practices that are not synced}}. Signing out now will delete them from this device.",
+      "cancel": "Cancel",
+      "syncFirst": "Sync first",
+      "discardAndLogout": "Discard and sign out"
+    },
+    "shell": {
+      "loading": "Loading…",
+      "offlineBanner": "You are offline. You can use the stopwatch, metronome and tuner, and see your latest data.",
+      "serverUnreachable": "Could not reach the server. Showing the data saved on this device.",
+      "retry": "Retry connection",
+      "practiceNeedsData": "Open Practice once while online",
+      "practiceNeedsDataBody": "To practice offline the app needs your instruments. They are saved on this device the first time you open Practice while online.",
+      "profileBody": "The profile is edited while online. Nothing else is shown here to protect your data.",
+      "signInTitle": "Sign in once while online",
+      "signInBody": "To use PRACTICE offline, sign in at least once while online on this device.",
+      "links": {
+        "home": "Home",
+        "stats": "Stats",
+        "practice": "Practice",
+        "metronome": "Metronome",
+        "tuner": "Tuner"
+      }
     }
   }
 }
