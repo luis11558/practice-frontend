@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { buildLoginRedirect, isPublicPath } from '@/lib/auth/routes'
 import { getPublicEnv, getServerEnv } from '@/lib/env'
 import { buildCsp, generateNonce } from '@/lib/security/headers'
+import { applyCookieSecurity, isHttpsRequest } from '@/lib/supabase/cookies'
 import { resolveServerSupabaseUrl, SUPABASE_AUTH_COOKIE_NAME } from '@/lib/supabase/config'
 import { applySessionMode, SESSION_MODE_COOKIE } from '@/lib/supabase/session-mode'
 
@@ -16,11 +17,13 @@ import { applySessionMode, SESSION_MODE_COOKIE } from '@/lib/supabase/session-mo
 export async function proxy(request: NextRequest) {
   const publicEnv = getPublicEnv()
   const nonce = generateNonce()
+  const isHttps = isHttpsRequest(request.headers.get('x-forwarded-proto'), request.nextUrl.protocol)
   const csp = buildCsp({
     nonce,
     isProduction: process.env.NODE_ENV === 'production',
     supabaseUrl: publicEnv.NEXT_PUBLIC_SUPABASE_URL,
     apiUrl: publicEnv.NEXT_PUBLIC_API_URL,
+    isHttps,
   })
   request.headers.set('x-nonce', nonce)
   request.headers.set('content-security-policy', csp)
@@ -39,7 +42,7 @@ export async function proxy(request: NextRequest) {
           for (const { name, value } of cookiesToSet) request.cookies.set(name, value)
           response = NextResponse.next({ request })
           for (const { name, value, options } of cookiesToSet)
-            response.cookies.set(name, value, applySessionMode(options, sessionMode))
+            response.cookies.set(name, value, applyCookieSecurity(applySessionMode(options, sessionMode), isHttps))
           for (const [key, value] of Object.entries(headers)) response.headers.set(key, value)
         },
       },

@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
-import { staticSecurityHeaders } from './src/lib/security/headers'
+import { serviceWorkerHeaders, staticSecurityHeaders } from './src/lib/security/headers'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: staticSecurityHeaders({ isProduction: process.env.NODE_ENV === 'production' }) },
+      // The worker is served by a route handler under /serwist/ with scope "/" (docs/deploy/05).
+      { source: '/serwist/:path*', headers: serviceWorkerHeaders() },
     ]
   },
 }

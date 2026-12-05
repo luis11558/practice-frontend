@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parsePublicEnv, parseServerEnv } from './env'
+import { parsePublicEnv, parseServerEnv, productionEnvProblems } from './env'
 
 const validPublic = {
   NEXT_PUBLIC_SUPABASE_URL: 'http://localhost:54321',
@@ -69,5 +69,41 @@ describe('parseServerEnv', () => {
 
   it('rejects an invalid internal URL', () => {
     expect(() => parseServerEnv({ API_INTERNAL_URL: 'backend' })).toThrow(/API_INTERNAL_URL/)
+  })
+})
+
+describe('productionEnvProblems', () => {
+  const prod = {
+    NEXT_PUBLIC_SUPABASE_URL: 'https://abc.supabase.co',
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_real',
+    NEXT_PUBLIC_API_URL: 'https://api.practice.example',
+    NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: false,
+  }
+
+  it('accepts https URLs and a real key', () => {
+    expect(productionEnvProblems(prod)).toEqual([])
+  })
+
+  it('rejects http and loopback URLs', () => {
+    const problems = productionEnvProblems({
+      ...prod,
+      NEXT_PUBLIC_SUPABASE_URL: 'http://localhost:54321',
+      NEXT_PUBLIC_API_URL: 'http://api.practice.example',
+    })
+    expect(problems).toHaveLength(2)
+    expect(problems.join('\n')).toMatch(/NEXT_PUBLIC_SUPABASE_URL[\s\S]*NEXT_PUBLIC_API_URL/)
+  })
+
+  it('rejects the CI/template placeholder keys', () => {
+    expect(
+      productionEnvProblems({ ...prod, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_ci_dummy' }),
+    ).toHaveLength(1)
+    expect(
+      productionEnvProblems({ ...prod, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_replace_me' }),
+    ).toHaveLength(1)
+  })
+
+  it('rejects a secret key in a public variable', () => {
+    expect(productionEnvProblems({ ...prod, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_secret_abc' })).toHaveLength(1)
   })
 })

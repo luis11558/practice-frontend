@@ -47,6 +47,27 @@ export function parseServerEnv(source: Source): ServerEnv {
   return parseWith(serverSchema, source, 'server')
 }
 
+const PLACEHOLDER_KEYS = new Set(['sb_publishable_replace_me', 'sb_publishable_ci_dummy'])
+
+/**
+ * Problems that make a PRODUCTION deployment unsafe even though the variables parse: plain-http or loopback URLs
+ * (the browser would talk to localhost), placeholder keys and a secret key in a variable that ships to the browser.
+ * Enforced only when `VERCEL_ENV=production` (see `getPublicEnv`), so CI builds and local `next start` are unaffected.
+ */
+export function productionEnvProblems(env: PublicEnv): string[] {
+  const problems: string[] = []
+  for (const name of ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_API_URL'] as const) {
+    const url = new URL(env[name])
+    const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+    if (url.protocol !== 'https:' || loopback) problems.push(`${name} must be a public https:// URL in production`)
+  }
+  const key = env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  if (PLACEHOLDER_KEYS.has(key)) problems.push('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is still a placeholder')
+  if (key.startsWith('sb_secret_') || key.includes('service_role'))
+    problems.push('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY looks like a secret key: it ships to the browser')
+  return problems
+}
+
 /**
  * Public variables are read through static `process.env.NEXT_PUBLIC_*` references so Next can
  * inline them in the browser bundle. Validation is lazy (first use) so `next build` does not
@@ -55,12 +76,19 @@ export function parseServerEnv(source: Source): ServerEnv {
 let cachedPublic: PublicEnv | undefined
 
 export function getPublicEnv(): PublicEnv {
-  cachedPublic ??= parsePublicEnv({
+  if (cachedPublic) return cachedPublic
+  const parsed = parsePublicEnv({
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
     NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED,
   })
+  // `VERCEL_ENV` is set by Vercel ("production" | "preview" | "development"); Preview may legitimately differ.
+  if (process.env.VERCEL_ENV === 'production') {
+    const problems = productionEnvProblems(parsed)
+    if (problems.length > 0) throw new Error(`Unsafe production environment variables:\n  - ${problems.join('\n  - ')}`)
+  }
+  cachedPublic = parsed
   return cachedPublic
 }
 
