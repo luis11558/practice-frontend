@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 26
+          # setup-node would auto-enable the pnpm cache (packageManager field) before pnpm exists.
+          package-manager-cache: false
       # Node 26 no longer bundles corepack.
       - run: npm i -g pnpm@12.26.0
       - run: pnpm install --frozen-lockfile
