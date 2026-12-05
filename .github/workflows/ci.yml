@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 26
+          # setup-node would auto-enable the pnpm cache (packageManager field) before pnpm exists.
+          package-manager-cache: false
       # Node 26 no longer bundles corepack.
       - run: npm i -g pnpm@12.26.0
       - run: pnpm install --frozen-lockfile
@@ -34,8 +36,9 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      # Matches secret-shaped values, not the bare 'sb_secret_' prefix that src/lib/env.ts uses to reject them.
       - name: No server secrets in the client bundle
         run: |
-          if grep -rIlE 'sb_secret_|SUPABASE_SERVICE_ROLE|SERVICE_ROLE_KEY' .next/static; then
+          if grep -rIlE 'sb_secret_[A-Za-z0-9_-]{16,}|SUPABASE_SERVICE_ROLE|SERVICE_ROLE_KEY' .next/static; then
             echo "::error::Server-side secret pattern found in .next/static"; exit 1
           fi
