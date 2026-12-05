@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildCsp, generateNonce, staticSecurityHeaders } from './headers'
+import { buildCsp, generateNonce, serviceWorkerHeaders, staticSecurityHeaders } from './headers'
 
 const base = {
   nonce: 'NONCE123',
@@ -56,6 +56,12 @@ describe('buildCsp', () => {
     expect(buildCsp({ ...base, isProduction: false })).not.toContain('upgrade-insecure-requests')
   })
 
+  it('upgrades insecure requests only when the request itself is HTTPS (next start on http must keep working)', () => {
+    expect(buildCsp({ ...base, isHttps: true })).toContain('upgrade-insecure-requests')
+    expect(buildCsp({ ...base, isHttps: false })).not.toContain('upgrade-insecure-requests')
+    expect(buildCsp({ ...base, isProduction: false, isHttps: true })).not.toContain('upgrade-insecure-requests')
+  })
+
   it('never emits a newline (header-safe)', () => {
     expect(buildCsp(base)).not.toMatch(/[\r\n]/)
   })
@@ -87,5 +93,17 @@ describe('staticSecurityHeaders', () => {
   it('sends HSTS only in production', () => {
     expect(asMap(false)['Strict-Transport-Security']).toBeUndefined()
     expect(asMap(true)['Strict-Transport-Security']).toBe('max-age=63072000; includeSubDomains')
+  })
+})
+
+describe('serviceWorkerHeaders', () => {
+  const asMap = () => Object.fromEntries(serviceWorkerHeaders().map((h) => [h.key, h.value]))
+
+  it('never lets the browser or the CDN keep a stale worker', () => {
+    expect(asMap()['Cache-Control']).toBe('public, max-age=0, must-revalidate')
+  })
+
+  it('allows the root scope for a worker served from /serwist/', () => {
+    expect(asMap()['Service-Worker-Allowed']).toBe('/')
   })
 })

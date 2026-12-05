@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { getPublicEnv, getServerEnv } from '@/lib/env'
+import { applyCookieSecurity, isHttpsRequest } from './cookies'
 import { resolveServerSupabaseUrl, SUPABASE_AUTH_COOKIE_NAME } from './config'
 import { applySessionMode, SESSION_MODE_COOKIE } from './session-mode'
 
@@ -12,6 +13,7 @@ import { applySessionMode, SESSION_MODE_COOKIE } from './session-mode'
 export async function createClient(options: { sessionMode?: string | undefined } = {}) {
   const publicEnv = getPublicEnv()
   const cookieStore = await cookies()
+  const isHttps = isHttpsRequest((await headers()).get('x-forwarded-proto'))
 
   return createServerClient(
     resolveServerSupabaseUrl({ ...publicEnv, ...getServerEnv() }),
@@ -24,7 +26,7 @@ export async function createClient(options: { sessionMode?: string | undefined }
           try {
             const mode = options.sessionMode ?? cookieStore.get(SESSION_MODE_COOKIE)?.value
             for (const { name, value, options } of cookiesToSet)
-              cookieStore.set(name, value, applySessionMode(options, mode))
+              cookieStore.set(name, value, applyCookieSecurity(applySessionMode(options, mode), isHttps))
           } catch {
             // Called from a Server Component: cookies are read-only there. `proxy.ts` refreshes the session.
           }
